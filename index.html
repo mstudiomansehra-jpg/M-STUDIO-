@@ -1,0 +1,129 @@
+function getOrCreateSheet(name) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName(name);
+  if (!sheet) {
+    sheet = ss.insertSheet(name);
+    if (name === "Users") {
+      sheet.appendRow(["ID", "Name", "Phone", "PIN", "Service", "Categories", "ScreenshotURL", "Status", "DriveLink", "VideosJSON", "CreatedAt"]);
+    } else if (name === "Settings") {
+      sheet.appendRow(["Key", "Value"]);
+    }
+  }
+  return sheet;
+}
+
+function saveImageToDrive(base64Data, fileName) {
+  const folders = DriveApp.getFoldersByName("M_Studio_Uploads");
+  const folder = folders.hasNext() ? folders.next() : DriveApp.createFolder("M_Studio_Uploads");
+  const split = base64Data.split(",");
+  const contentType = split[0].match(/:(.*?);/)[1];
+  const bytes = Utilities.base64Decode(split[1]);
+  const blob = Utilities.newBlob(bytes, contentType, fileName);
+  const file = folder.createFile(blob);
+  file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  return "https://drive.google.com/uc?export=view&id=" + file.getId();
+}
+
+function doGet() {
+  const userSheet = getOrCreateSheet("Users");
+  const setSheet = getOrCreateSheet("Settings");
+
+  const uRows = userSheet.getDataRange().getValues();
+  const users = [];
+  for (let i = 1; i < uRows.length; i++) {
+    users.push({
+      id: uRows[i][0],
+      name: uRows[i][1],
+      phone: String(uRows[i][2]),
+      pin: String(uRows[i][3]),
+      service: uRows[i][4],
+      categories: uRows[i][5] ? uRows[i][5].split(", ") : [],
+      screenshot: uRows[i][6],
+      status: uRows[i][7],
+      driveLink: uRows[i][8],
+      videos: uRows[i][9] ? JSON.parse(uRows[i][9]) : [],
+      createdAt: uRows[i][10]
+    });
+  }
+
+  const sRows = setSheet.getDataRange().getValues();
+  let settings = null;
+  for (let i = 1; i < sRows.length; i++) {
+    if (sRows[i][0] === "main_settings") {
+      settings = JSON.parse(sRows[i][1]);
+    }
+  }
+
+  return ContentService.createTextOutput(JSON.stringify({ users, settings }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  const data = JSON.parse(e.postData.contents);
+  const action = data.action;
+
+  if (action === "register") {
+    const sheet = getOrCreateSheet("Users");
+    const imgUrl = data.screenshot ? saveImageToDrive(data.screenshot, "pay_" + Date.now() + ".jpg") : "";
+    sheet.appendRow([
+      Date.now(),
+      data.name,
+      "'" + data.phone,
+      "'" + data.pin,
+      data.service,
+      (data.categories || []).join(", "),
+      imgUrl,
+      "pending",
+      "",
+      "[]",
+      Date.now()
+    ]);
+    return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+  }
+
+  if (action === "updateStatus") {
+    const sheet = getOrCreateSheet("Users");
+    const rows = sheet.getDataRange().getValues();
+    for (let i = 1; i < rows.length; i++) {
+      if (String(rows[i][0]) === String(data.id)) {
+        sheet.getRange(i + 1, 8).setValue(data.status);
+        if (data.driveLink !== undefined) sheet.getRange(i + 1, 9).setValue(data.driveLink);
+        break;
+      }
+    }
+    return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+  }
+
+  if (action === "sendVideo") {
+    const sheet = getOrCreateSheet("Users");
+    const rows = sheet.getDataRange().getValues();
+    for (let i = 1; i < rows.length; i++) {
+      if (String(rows[i][0]) === String(data.id)) {
+        const vids = rows[i][9] ? JSON.parse(rows[i][9]) : [];
+        vids.push(data.video);
+        sheet.getRange(i + 1, 10).setValue(JSON.stringify(vids));
+        break;
+      }
+    }
+    return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+  }
+
+  if (action === "saveSettings") {
+    const sheet = getOrCreateSheet("Settings");
+    const s = data.settings;
+    if (s.logo && s.logo.startsWith("data:image")) s.logo = saveImageToDrive(s.logo, "logo_" + Date.now() + ".png");
+    if (s.founder && s.founder.startsWith("data:image")) s.founder = saveImageToDrive(s.founder, "founder_" + Date.now() + ".png");
+
+    const rows = sheet.getDataRange().getValues();
+    let found = false;
+    for (let i = 1; i < rows.length; i++) {
+      if (rows[i][0] === "main_settings") {
+        sheet.getRange(i + 1, 2).setValue(JSON.stringify(s));
+        found = true;
+        break;
+      }
+    }
+    if (!found) sheet.appendRow(["main_settings", JSON.stringify(s)]);
+    return ContentService.createTextOutput(JSON.stringify({ ok: true, settings: s })).setMimeType(ContentService.MimeType.JSON);
+  }
+}
