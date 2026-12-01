@@ -69,6 +69,7 @@
 
     .user-item { background: var(--card2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 10px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; align-items: flex-start; }
     .approved-row { background: var(--card2); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px; overflow: hidden; }
+    .approved-row.is-locked { border-color: var(--red); }
     .approved-head { padding: 12px 16px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-weight: 700; }
     .approved-head:hover { background: rgba(245,179,1,0.08); }
     .approved-body { padding: 16px; border-top: 1px solid var(--border); background: var(--card); display: none; }
@@ -76,8 +77,11 @@
 
     .today-pill { padding: 4px 10px; border-radius: 14px; font-size: 0.78rem; font-weight: 700; }
     .today-done { background: rgba(34,197,94,0.18); color: var(--green); border: 1px solid rgba(34,197,94,0.4); }
-    .today-pending { background: rgba(239,68,68,0.18); color: #fca5a5; border: 1px solid rgba(239,68,68,0.4); }
+    .today-pending { background: rgba(245,179,1,0.15); color: var(--gold); border: 1px solid rgba(245,179,1,0.4); }
+    .day-pill { padding: 4px 10px; border-radius: 14px; font-size: 0.78rem; font-weight: 700; background: rgba(59,130,246,0.18); color: #93c5fd; border: 1px solid rgba(59,130,246,0.4); }
+    .day-expired { background: rgba(239,68,68,0.22); color: #fca5a5; border: 1px solid var(--red); }
 
+    .sub-box { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-top: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
     .quick-send-box { background: var(--card2); border: 1px solid var(--gold); border-radius: 10px; padding: 14px; margin-top: 14px; }
     .sent-history { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 10px; font-size: 0.84rem; }
     .sent-history-item { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 6px 0; border-bottom: 1px dashed var(--border); }
@@ -85,7 +89,7 @@
     .status-pill { padding: 3px 10px; border-radius: 12px; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; }
     .status-pending { background: rgba(245,179,1,0.2); color: var(--gold); }
     .status-approved { background: rgba(34,197,94,0.2); color: var(--green); }
-    .status-rejected { background: rgba(239,68,68,0.2); color: var(--red); }
+    .status-rejected, .status-locked { background: rgba(239,68,68,0.2); color: var(--red); }
 
     .vid-thumb-card { background: var(--card2); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
     .vid-thumb-card img { width: 100%; height: 140px; object-fit: cover; background: #000; }
@@ -267,14 +271,14 @@
 
       <div id="adminDashboard" class="hidden">
         <div class="tabs">
-          <button class="tab-btn active" onclick="switchAdminTab('tab1', this)">1. Users & Daily Send</button>
-          <button class="tab-btn" onclick="switchAdminTab('tab2', this)">2. Upload & Video Library</button>
+          <button class="tab-btn active" onclick="switchAdminTab('tab1', this)">1. Users, 30-Day Tracker & Upload</button>
+          <button class="tab-btn" onclick="switchAdminTab('tab2', this)">2. Video Library</button>
           <button class="tab-btn" onclick="switchAdminTab('tab3', this)">3. Overview</button>
           <button class="tab-btn" onclick="switchAdminTab('tab4', this)">4. Logo, Founder & Rates</button>
           <button class="btn btn-outline btn-sm" style="margin-left:auto" onclick="adminLogout()">Logout</button>
         </div>
 
-        <!-- Tab 1: Pending + Approved Names with Daily Tracker & Direct Send -->
+        <!-- Tab 1: Pending + Approved/Locked Members -->
         <div id="admin-tab1" class="admin-tab">
           <div style="margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;">
             <h4>Pending Approvals</h4>
@@ -282,38 +286,19 @@
           </div>
           <div id="adminPendingList"></div>
 
-          <h4 style="margin:24px 0 10px;color:var(--green);">Approved Members — Click Name to View Details & Send Video</h4>
+          <h4 style="margin:24px 0 10px;color:var(--green);">Members List — Click Name to Upload Video or Lock/Renew (30 Days)</h4>
           <div id="adminApprovedList"></div>
         </div>
 
-        <!-- Tab 2: Upload + Library -->
+        <!-- Tab 2: Video Library -->
         <div id="admin-tab2" class="admin-tab hidden">
-          <div class="card" style="margin-bottom:20px;">
-            <h4 style="margin-bottom:10px;color:var(--gold);">Upload Video to Google Drive (No MB Limit)</h4>
-            <div class="grid">
-              <div class="form-group">
-                <label>Video Type</label>
-                <select id="upCategory">
-                  <option value="Short Video">Short Video (M_Studio_Shorts)</option>
-                  <option value="Long Video">Long Video (M_Studio_Longs)</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label>Select Video File</label>
-                <input type="file" id="upVideoFile" accept="video/*">
-              </div>
-            </div>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-              <button class="btn" id="upVidBtn" onclick="uploadVideoToDrive()">⬆ Upload to Drive</button>
-              <a id="openShortsFolder" href="#" target="_blank" class="btn btn-outline btn-sm">📂 Open Shorts Drive Folder</a>
-              <a id="openLongsFolder" href="#" target="_blank" class="btn btn-outline btn-sm">📂 Open Longs Drive Folder</a>
-            </div>
-            <div id="upVidMsg" style="margin-top:10px;"></div>
-          </div>
-
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
             <h4 style="color:var(--gold);">📂 Short Videos Library (Auto-Delete 72h)</h4>
-            <button class="btn btn-outline btn-sm" onclick="manualRefresh()">🔄 Refresh Library</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a id="openShortsFolder" href="#" target="_blank" class="btn btn-outline btn-sm">📂 Shorts Folder</a>
+              <a id="openLongsFolder" href="#" target="_blank" class="btn btn-outline btn-sm">📂 Longs Folder</a>
+              <button class="btn btn-outline btn-sm" onclick="manualRefresh()">🔄 Refresh Library</button>
+            </div>
           </div>
           <div class="grid" id="shortsLibGrid" style="margin-bottom:24px;"></div>
 
@@ -406,18 +391,15 @@
   function extractDriveId(url) { const m = String(url || "").match(/[?&]id=([a-zA-Z0-9_-]+)/) || String(url || "").match(/\/d\/([a-zA-Z0-9_-]+)/); return m ? m[1] : null; }
   function fixDriveImg(url) { const id = extractDriveId(url); return id ? "https://lh3.googleusercontent.com/d/" + id : (url || ""); }
   function getDirectDownloadUrl(url) { const id = extractDriveId(url); return id ? "https://drive.google.com/uc?export=download&id=" + id : url; }
+  function formatShortDate(ts) { return new Date(ts).toLocaleDateString("en-GB", { day: "numeric", month: "short" }); }
+  function formatDateTime(ts) { const d = new Date(ts); return d.toLocaleDateString("en-GB", { day: "numeric", month: "short" }) + ", " + d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }); }
+  function isSameDay(ts1, ts2) { const a = new Date(ts1), b = new Date(ts2); return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate(); }
 
-  function formatShortDate(ts) {
-    const d = new Date(ts);
-    return d.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
-  }
-  function formatDateTime(ts) {
-    const d = new Date(ts);
-    return d.toLocaleDateString("en-GB", { day: "numeric", month: "short" }) + ", " + d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
-  }
-  function isSameDay(ts1, ts2) {
-    const a = new Date(ts1), b = new Date(ts2);
-    return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+  // 30-Day Subscription Counter (Day 1, Day 2 ... Day 30)
+  function getSubDayNumber(approvedAt) {
+    const start = Number(approvedAt) || Date.now();
+    const diffDays = Math.floor((Date.now() - start) / (24 * 60 * 60 * 1000)) + 1;
+    return Math.max(1, diffDays);
   }
 
   function compressImage(file, maxWidth, quality) {
@@ -518,7 +500,7 @@
       id: Date.now(), name: document.getElementById("regName").value.trim(),
       phone: document.getElementById("regPhone").value.trim(), pin: document.getElementById("regPin").value.trim(),
       service: document.getElementById("regService").value, categories: [...selectedCategories],
-      screenshot, status: "pending", driveLink: "", videos: [], createdAt: Date.now()
+      screenshot, status: "pending", driveLink: "", videos: [], createdAt: Date.now(), approvedAt: ""
     };
     state.users.unshift(newUser); saveLocal();
     await postToCloud({ action: "register", ...newUser });
@@ -558,28 +540,55 @@
     document.getElementById("memWelcome").innerText = "Welcome, " + currentMember.name;
     document.getElementById("memServiceInfo").innerText = currentMember.service;
     const area = document.getElementById("memStatusArea");
-    if (currentMember.status === "pending") { area.innerHTML = `<div class="alert alert-info">🔒 <strong>Pending Approval:</strong> Admin aap ka screenshot check kar raha hai.</div>`; return; }
-    if (currentMember.status === "rejected") { area.innerHTML = `<div class="alert alert-danger">❌ <strong>Payment Rejected:</strong> Admin se WhatsApp par rabta karein.</div>`; return; }
+
+    if (currentMember.status === "pending") {
+      area.innerHTML = `<div class="alert alert-info">🔒 <strong>Pending Approval:</strong> Admin aap ka screenshot check kar raha hai.</div>`;
+      return;
+    }
+    if (currentMember.status === "rejected") {
+      area.innerHTML = `<div class="alert alert-danger">❌ <strong>Payment Rejected:</strong> Admin se WhatsApp par rabta karein.</div>`;
+      return;
+    }
+    if (currentMember.status === "locked") {
+      area.innerHTML = `<div class="alert alert-danger">🔒 <strong>Subscription Band (Month Complete):</strong> Aap ka 30 din ka package mukammal ho gaya hai. Dubara chalu karwane ke liye EasyPaisa payment bhej kar WhatsApp par rabta karein (aap ka account aur password wahi rahega).</div>`;
+      return;
+    }
 
     const now = Date.now();
+    const todayStr = formatShortDate(now);
+    const dayNum = getSubDayNumber(currentMember.approvedAt || currentMember.createdAt);
     const activeVideos = (currentMember.videos || []).filter(v => (now - v.sentAt) < 72 * 3600 * 1000).reverse();
-    let html = `<div class="alert alert-success">✅ <strong>Account Active!</strong></div>
+    const todayVids = activeVideos.filter(v => isSameDay(v.sentAt, now));
+    const tShorts = todayVids.filter(v => v.type === "Short Video").length;
+    const tLongs = todayVids.filter(v => v.type === "Long Video").length;
+
+    const subBanner = dayNum > 30
+      ? `<div class="alert alert-danger">⚠️ <strong>30 Din Mukammal (Day ${dayNum}/30):</strong> Apna package renew karwayein.</div>`
+      : `<div class="alert alert-info">📅 <strong>Monthly Subscription:</strong> Day ${dayNum} of 30</div>`;
+
+    const todaySummary = todayVids.length > 0
+      ? `<div class="alert alert-success">✅ <strong>Aaj Ki Videos (${todayStr}):</strong> Short: ${tShorts} | Long: ${tLongs}</div>`
+      : `<div class="alert alert-info">⏳ <strong>Aaj (${todayStr}):</strong> Abhi koi nayi video upload nahi hui.</div>`;
+
+    let html = `${subBanner}${todaySummary}
       ${currentMember.driveLink ? `<div style="margin-bottom:18px;"><a href="${currentMember.driveLink}" target="_blank" class="btn">📂 Open My Personal Google Drive Folder</a></div>` : ""}
-      <h4 style="margin-bottom:10px;">Your Private Videos (Auto-Delete in 72 Hours)</h4>`;
+      <h4 style="margin-bottom:10px;">Your Private Videos (Har Video 72 Ghante Baad Auto-Delete Ho Jayegi)</h4>`;
 
     if (activeVideos.length === 0) {
-      html += `<p style="color:var(--muted)">Abhi koi nayi video nahi aayi.</p>`;
+      html += `<p style="color:var(--muted)">Abhi koi video maujood nahi hai.</p>`;
     } else {
-      html += activeVideos.map(v => {
+      html += activeVideos.map((v, idx) => {
         const leftMs = (72 * 3600 * 1000) - (now - v.sentAt);
         const hrs = Math.floor(leftMs / 3600000), mins = Math.floor((leftMs % 3600000) / 60000);
         const dlUrl = getDirectDownloadUrl(v.link);
+        const isToday = isSameDay(v.sentAt, now);
         return `
           <div class="video-card">
             <div>
-              <strong>${v.title}</strong> <span class="badge" style="margin:0 6px;">${v.type}</span>
-              <div style="font-size:0.8rem;color:var(--muted);">Sent: ${formatDateTime(v.sentAt)}</div>
-              <div class="timer">⏳ Expires in: ${hrs}h ${mins}m</div>
+              <strong>${isToday ? "🆕 Aaj Ki Video" : "Video #" + (activeVideos.length - idx)} — ${v.title}</strong>
+              <span class="badge" style="margin:0 6px;">${v.type}</span>
+              <div style="font-size:0.8rem;color:var(--muted);">Date: ${formatDateTime(v.sentAt)}</div>
+              <div class="timer">⏳ 72h Auto-Delete Timer: ${hrs}h ${mins}m baqi</div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <a href="${dlUrl}" target="_blank" class="btn btn-green btn-sm">⬇ Download (1080p HD)</a>
@@ -625,8 +634,8 @@
   }
 
   function renderAdminUsers() {
-    const pending = state.users.filter(u => u.status !== "approved");
-    const approved = state.users.filter(u => u.status === "approved");
+    const pending = state.users.filter(u => u.status === "pending" || u.status === "rejected");
+    const members = state.users.filter(u => u.status === "approved" || u.status === "locked");
     const todayTs = Date.now();
     const todayStr = formatShortDate(todayTs);
 
@@ -639,7 +648,7 @@
         <div class="user-item">
           <div style="flex:1;min-width:240px;">
             <div style="margin-bottom:6px;">
-              <strong>${u.name}</strong> (${u.phone}) — Password/PIN: <code>${u.pin}</code>
+              <strong>${u.name}</strong> (${u.phone}) — PIN: <code>${u.pin}</code>
               <span class="status-pill status-${u.status}" style="margin-left:8px;">${u.status}</span>
             </div>
             <div style="font-size:0.85rem;color:var(--muted);margin-bottom:8px;">
@@ -647,8 +656,8 @@
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
               <input type="url" id="drv-${u.id}" value="${u.driveLink || ""}" placeholder="Personal Google Drive Folder Link" style="flex:1;min-width:200px;">
-              <button class="btn btn-green btn-sm" onclick="updateUserStatus(${u.id}, 'approved')">Approve</button>
-              <button class="btn btn-outline btn-sm" onclick="updateUserStatus(${u.id}, 'rejected')">Reject</button>
+              <button class="btn btn-green btn-sm" onclick="updateUserStatus(${u.id}, 'approved', true)">Approve (Start Day 1)</button>
+              <button class="btn btn-outline btn-sm" onclick="updateUserStatus(${u.id}, 'rejected', false)">Reject</button>
               <button class="btn btn-red btn-sm" onclick="deleteUser(${u.id})">Delete</button>
             </div>
           </div>
@@ -656,20 +665,28 @@
         </div>`;
       }).join("");
 
-    // Approved list: Name + Today's Delivery Status Badge (Date + Short/Long Count)
     const aList = document.getElementById("adminApprovedList");
-    aList.innerHTML = approved.length === 0
+    aList.innerHTML = members.length === 0
       ? `<div class="card" style="color:var(--muted)">Abhi koi approved member nahi hai.</div>`
-      : approved.map(u => {
+      : members.map(u => {
         const imgUrl = fixDriveImg(u.screenshot);
-        const vids = u.videos || [];
+        const vids = (u.videos || []).filter(v => (todayTs - v.sentAt) < 72 * 3600 * 1000);
         const todayVids = vids.filter(v => isSameDay(v.sentAt, todayTs));
         const tShorts = todayVids.filter(v => v.type === "Short Video").length;
         const tLongs = todayVids.filter(v => v.type === "Long Video").length;
 
-        const badgeHtml = todayVids.length > 0
-          ? `<span class="today-pill today-done">✅ Aaj (${todayStr}): Short ${tShorts} | Long ${tLongs}</span>`
-          : `<span class="today-pill today-pending">⏳ Aaj Nahi Bheji (${todayStr})</span>`;
+        const dayNum = getSubDayNumber(u.approvedAt || u.createdAt);
+        const isLocked = u.status === "locked";
+
+        const dayBadge = isLocked
+          ? `<span class="day-pill day-expired">🔒 BAND (Locked)</span>`
+          : (dayNum > 30
+            ? `<span class="day-pill day-expired">🔴 Month Pura (Day ${dayNum}/30)</span>`
+            : `<span class="day-pill">📅 Day ${dayNum}/30</span>`);
+
+        const todayBadge = todayVids.length > 0
+          ? `<span class="today-pill today-done">✅ Aaj (${todayStr}): S:${tShorts} | L:${tLongs}</span>`
+          : `<span class="today-pill today-pending">⏳ Aaj Nahi Bheji</span>`;
 
         const isOpen = String(openApprovedId) === String(u.id) ? "open" : "";
         const recentHistory = vids.slice(-6).reverse().map(v => `
@@ -680,11 +697,12 @@
         `).join("");
 
         return `
-        <div class="approved-row">
+        <div class="approved-row ${isLocked ? "is-locked" : ""}">
           <div class="approved-head" onclick="toggleApprovedDetails(${u.id})">
             <span style="font-size:1.02rem;">👤 ${u.name}</span>
-            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-              ${badgeHtml}
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              ${dayBadge}
+              ${!isLocked ? todayBadge : ""}
               <small style="color:var(--gold);font-weight:400;">Click ▼</small>
             </div>
           </div>
@@ -697,19 +715,33 @@
                 <p><strong>Service:</strong> ${u.service} | <strong>Categories:</strong> ${(u.categories || []).join(", ") || "None"}</p>
                 <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
                   <input type="url" id="drv-${u.id}" value="${u.driveLink || ""}" placeholder="Drive Folder Link" style="flex:1;min-width:180px;">
-                  <button class="btn btn-outline btn-sm" onclick="updateUserStatus(${u.id}, 'approved')">Save Folder</button>
-                  <button class="btn btn-red btn-sm" onclick="deleteUser(${u.id})">Delete User</button>
+                  <button class="btn btn-outline btn-sm" onclick="updateUserStatus(${u.id}, '${u.status}', false)">Save Folder</button>
+                  <button class="btn btn-red btn-sm" onclick="deleteUser(${u.id})">Delete</button>
                 </div>
               </div>
               <div>${imgUrl ? `<a href="${imgUrl}" target="_blank"><img src="${imgUrl}" class="thumb-preview"></a>` : ""}</div>
             </div>
 
-            <!-- Direct Send Video Box for THIS Member -->
+            <!-- 1-Click 30-Day Subscription Lock / Renew Controls -->
+            <div class="sub-box">
+              <div>
+                <strong>1-Month Subscription Status:</strong>
+                ${isLocked ? `<span style="color:var(--red);font-weight:700;">🔒 BAND HAI (Payment ka intezar)</span>` : `<span>Day <strong>${dayNum}</strong> of 30 (Approved: ${formatShortDate(u.approvedAt || u.createdAt)})</span>`}
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                ${!isLocked
+                  ? `<button class="btn btn-red btn-sm" onclick="updateUserStatus(${u.id}, 'locked', false)">🔒 Band Karein (Lock)</button>`
+                  : ""}
+                <button class="btn btn-green btn-sm" onclick="updateUserStatus(${u.id}, 'approved', true)">🔄 Dubara Approve / Renew (+30 Days)</button>
+              </div>
+            </div>
+
+            <!-- Direct Upload OR Link Send Box for THIS Member -->
             <div class="quick-send-box">
-              <h5 style="color:var(--gold);margin-bottom:10px;">📤 ${u.name} Ko Direct Video Bhejein (72-Hour Auto-Delete)</h5>
+              <h5 style="color:var(--gold);margin-bottom:10px;">📤 ${u.name} Ke Folder Mein Video Upload Karein (72-Hour Auto-Delete)</h5>
               <div class="grid">
                 <div class="form-group" style="margin-bottom:8px;">
-                  <label>Video Type</label>
+                  <label>Video Type (Short / Long)</label>
                   <select id="qtype-${u.id}">
                     <option value="Short Video">Short Video</option>
                     <option value="Long Video">Long Video</option>
@@ -717,20 +749,57 @@
                 </div>
                 <div class="form-group" style="margin-bottom:8px;">
                   <label>Video Title (Optional)</label>
-                  <input type="text" id="qtitle-${u.id}" placeholder="e.g. Today Video #1">
+                  <input type="text" id="qtitle-${u.id}" placeholder="e.g. Aaj Ki Video 1">
                 </div>
               </div>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
-                <input type="url" id="qlink-${u.id}" placeholder="Google Drive Video Link yahan paste karein..." style="flex:1;min-width:220px;">
-                <button class="btn btn-green btn-sm" id="qbtn-${u.id}" onclick="sendQuickVideo(${u.id})">Send Video</button>
+
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px;">
+                <input type="file" id="qfile-${u.id}" accept="video/*" style="flex:1;min-width:200px;">
+                <button class="btn btn-green btn-sm" id="qupbtn-${u.id}" onclick="uploadAndSendToMember(${u.id})">⬆ Upload & Send</button>
               </div>
+
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);">
+                <input type="url" id="qlink-${u.id}" placeholder="Ya Google Drive Link paste karein..." style="flex:1;min-width:200px;">
+                <button class="btn btn-outline btn-sm" id="qbtn-${u.id}" onclick="sendQuickVideo(${u.id})">Send Link</button>
+              </div>
+
               <div id="qmsg-${u.id}" style="margin-top:8px;"></div>
 
-              ${recentHistory ? `<div class="sent-history"><strong style="color:var(--muted);">Bheji Hui Videos (Date & Time):</strong>${recentHistory}</div>` : ""}
+              ${recentHistory ? `<div class="sent-history"><strong style="color:var(--muted);">Active Videos (72h mein auto-delete):</strong>${recentHistory}</div>` : ""}
             </div>
           </div>
         </div>`;
       }).join("");
+  }
+
+  async function uploadAndSendToMember(id) {
+    const fileEl = document.getElementById("qfile-" + id);
+    const typeEl = document.getElementById("qtype-" + id);
+    const titleEl = document.getElementById("qtitle-" + id);
+    const btn = document.getElementById("qupbtn-" + id);
+    const msg = document.getElementById("qmsg-" + id);
+
+    const file = fileEl.files[0];
+    if (!file) return alert("Pehle video file select karein!");
+
+    const type = typeEl.value;
+    const title = titleEl.value.trim() || file.name;
+
+    btn.disabled = true; btn.innerText = "Uploading...";
+    msg.innerHTML = `<div class="alert alert-info" style="margin-bottom:0;">⏳ Video upload ho rahi hai, intezar karein...</div>`;
+
+    try {
+      const base64 = await fileToBase64(file);
+      const sentAt = Date.now();
+      await postToCloud({ action: "uploadAndSendVideo", id, type, title, fileName: file.name, fileData: base64, sentAt });
+
+      openApprovedId = id;
+      msg.innerHTML = `<div class="alert alert-success" style="margin-bottom:0;">✅ ${type} upload ho kar bhej di gayi! Refresh ho raha hai...</div>`;
+      setTimeout(syncFromCloud, 3500);
+    } catch (e) {
+      msg.innerHTML = `<div class="alert alert-danger" style="margin-bottom:0;">Upload fail! Bari video ke liye Drive folder mein upload kar ke link paste karein.</div>`;
+    }
+    btn.disabled = false; btn.innerText = "⬆ Upload & Send";
   }
 
   async function sendQuickVideo(id) {
@@ -760,13 +829,20 @@
     if (msg) msg.innerHTML = `<div class="alert alert-success" style="margin-bottom:0;">✅ ${type} bhej di gayi!</div>`;
   }
 
-  async function updateUserStatus(id, status) {
-    const driveLink = document.getElementById("drv-" + id).value.trim();
+  async function updateUserStatus(id, status, renew) {
+    const drvInput = document.getElementById("drv-" + id);
+    const driveLink = drvInput ? drvInput.value.trim() : "";
     const user = state.users.find(u => String(u.id) === String(id));
     if (!user) return;
-    user.status = status; user.driveLink = driveLink;
-    saveLocal(); renderAdminUsers(); renderAdminStats();
-    await postToCloud({ action: "updateStatus", id, status, driveLink });
+    user.status = status;
+    if (driveLink) user.driveLink = driveLink;
+    const approvedAt = (status === "approved" && (renew || !user.approvedAt)) ? Date.now() : user.approvedAt;
+    user.approvedAt = approvedAt;
+    saveLocal();
+    openApprovedId = id;
+    renderAdminUsers();
+    renderAdminStats();
+    await postToCloud({ action: "updateStatus", id, status, driveLink, renew: !!renew, approvedAt });
   }
 
   async function deleteUser(id) {
@@ -776,35 +852,12 @@
     await postToCloud({ action: "deleteUser", id });
   }
 
-  async function uploadVideoToDrive() {
-    const file = document.getElementById("upVideoFile").files[0];
-    const category = document.getElementById("upCategory").value;
-    if (!file) return alert("Pehle video file select karein!");
-
-    const btn = document.getElementById("upVidBtn");
-    btn.disabled = true; btn.innerText = "Uploading to Drive...";
-    try {
-      const base64 = await fileToBase64(file);
-      await postToCloud({ action: "uploadVideo", category, fileName: file.name, fileData: base64 });
-      document.getElementById("upVideoFile").value = "";
-      document.getElementById("upVidMsg").innerHTML = `<div class="alert alert-success">✅ Video upload ho gayi! 3 second baad Refresh Library dabayein.</div>`;
-      setTimeout(syncFromCloud, 3500);
-    } catch (e) {
-      document.getElementById("upVidMsg").innerHTML = `<div class="alert alert-danger">Upload fail! Agar video bohat bari hai to sath wale Drive Folder button se direct upload karein.</div>`;
-    }
-    btn.disabled = false; btn.innerText = "⬆ Upload to Drive";
-  }
-
-  function copyText(text) {
-    navigator.clipboard.writeText(text);
-    alert("Link Copied! Ab Tab 1 mein kisi bhi member ke naam par click kar ke paste kar dein.");
-  }
+  function copyText(text) { navigator.clipboard.writeText(text); alert("Link Copied!"); }
 
   function renderVideoLibrary() {
     const lib = state.library || { shorts: { folderUrl: "#", videos: [] }, longs: { folderUrl: "#", videos: [] } };
     document.getElementById("openShortsFolder").href = lib.shorts.folderUrl || "#";
     document.getElementById("openLongsFolder").href = lib.longs.folderUrl || "#";
-
     const renderGrid = (videos, type) => {
       if (!videos || videos.length === 0) return `<div class="card" style="color:var(--muted)">Abhi koi ${type} nahi hai.</div>`;
       return videos.map(v => `
@@ -820,7 +873,6 @@
           </div>
         </div>`).join("");
     };
-
     document.getElementById("shortsLibGrid").innerHTML = renderGrid(lib.shorts.videos, "Short Video");
     document.getElementById("longsLibGrid").innerHTML = renderGrid(lib.longs.videos, "Long Video");
   }
@@ -829,7 +881,8 @@
     document.getElementById("adminStats").innerHTML = `
       <div class="card"><h4>Total Customers</h4><div class="price">${state.users.length}</div></div>
       <div class="card"><h4>Pending Approvals</h4><div class="price" style="color:var(--gold)">${state.users.filter(u => u.status === "pending").length}</div></div>
-      <div class="card"><h4>Active Members</h4><div class="price" style="color:var(--green)">${state.users.filter(u => u.status === "approved").length}</div></div>`;
+      <div class="card"><h4>Active Members</h4><div class="price" style="color:var(--green)">${state.users.filter(u => u.status === "approved").length}</div></div>
+      <div class="card"><h4>Locked (Band)</h4><div class="price" style="color:var(--red)">${state.users.filter(u => u.status === "locked").length}</div></div>`;
   }
 
   function loadAdminFields() {
