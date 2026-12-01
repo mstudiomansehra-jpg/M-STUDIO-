@@ -6,81 +6,45 @@
   <title>M Studio — Copyright-Free Videos & UK TikTok</title>
   <style>
     :root {
-      --bg: #0b0d12;
-      --card: #141824;
-      --card2: #1b2133;
-      --gold: #f5b301;
-      --gold-dark: #d49600;
-      --text: #f3f5f9;
-      --muted: #9aa3b8;
-      --green: #22c55e;
-      --red: #ef4444;
-      --border: #262e45;
+      --bg: #0b0d12; --card: #141824; --card2: #1b2133;
+      --gold: #f5b301; --gold-dark: #d49600; --text: #f3f5f9;
+      --muted: #9aa3b8; --green: #22c55e; --red: #ef4444; --border: #262e45;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
     body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 80px; }
     a { color: var(--gold); text-decoration: none; }
     .container { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
 
-    header {
-      background: rgba(11, 13, 18, 0.96);
-      border-bottom: 1px solid var(--border);
-      position: sticky; top: 0; z-index: 100;
-      padding: 12px 0;
-    }
+    header { background: rgba(11, 13, 18, 0.96); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; padding: 12px 0; }
     .nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
     .brand { display: flex; align-items: center; gap: 12px; }
-    .brand img {
-      width: 52px; height: 52px; border-radius: 50%;
-      object-fit: cover; border: 2px solid var(--gold); background: #222;
-    }
+    .brand img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); background: #222; }
     .brand h1 { font-size: 1.3rem; color: var(--gold); }
     .brand small { color: var(--muted); font-size: 0.78rem; display: block; }
     .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    select, input, textarea {
-      background: var(--bg); color: var(--text); border: 1px solid var(--border);
-      padding: 9px 12px; border-radius: 8px; font-size: 0.92rem; outline: none;
-    }
+    select, input, textarea { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 9px 12px; border-radius: 8px; font-size: 0.92rem; outline: none; }
     select:focus, input:focus, textarea:focus { border-color: var(--gold); }
 
-    .btn {
-      background: var(--gold); color: #000; border: none; padding: 9px 16px;
-      border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.9rem;
-      transition: 0.2s; display: inline-flex; align-items: center; gap: 6px;
-    }
+    .btn { background: var(--gold); color: #000; border: none; padding: 9px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.9rem; transition: 0.2s; display: inline-flex; align-items: center; gap: 6px; }
     .btn:hover { background: var(--gold-dark); }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
-    .btn-outline:hover { border-color: var(--gold); color: var(--gold); background: transparent; }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
     .btn-green { background: var(--green); color: #000; }
     .btn-red { background: var(--red); color: #fff; }
     .btn-wa { background: #25D366; color: #000; }
     .btn-sm { padding: 6px 11px; font-size: 0.82rem; }
 
-    .hero {
-      padding: 36px 0 28px; text-align: center;
-      background: radial-gradient(circle at top, rgba(245,179,1,0.12), transparent 60%);
-    }
-    .founder-card {
-      display: inline-flex; align-items: center; gap: 14px;
-      background: var(--card); border: 1px solid var(--border);
-      padding: 10px 18px; border-radius: 50px; margin-bottom: 18px;
-    }
-    .founder-img {
-      width: 68px; height: 68px; border-radius: 50%; object-fit: cover;
-      border: 2px solid var(--gold); background: #222;
-    }
+    .hero { padding: 36px 0 28px; text-align: center; background: radial-gradient(circle at top, rgba(245,179,1,0.12), transparent 60%); }
+    .founder-card { display: inline-flex; align-items: center; gap: 14px; background: var(--card); border: 1px solid var(--border); padding: 10px 18px; border-radius: 50px; margin-bottom: 18px; }
+    .founder-img { width: 68px; height: 68px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); background: #222; }
     .hero h2 { font-size: 2rem; margin-bottom: 10px; }
     .hero p { color: var(--muted); max-width: 680px; margin: 0 auto 20px; }
-    .badge {
-      display: inline-block; background: rgba(245,179,1,0.15); color: var(--gold);
-      border: 1px solid rgba(245,179,1,0.4); padding: 4px 12px; border-radius: 20px;
-      font-size: 0.82rem; font-weight: 600; margin-bottom: 12px;
-    }
+    .badge { display: inline-block; background: rgba(245,179,1,0.15); color: var(--gold); border: 1px solid rgba(245,179,1,0.4); padding: 4px 12px; border-radius: 20px; font-size: 0.82rem; font-weight: 600; margin-bottom: 12px; }
 
     section { margin-top: 32px; }
     .sec-title { font-size: 1.4rem; margin-bottom: 16px; color: var(--gold); border-left: 4px solid var(--gold); padding-left: 10px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
     .price { font-size: 1.8rem; font-weight: 800; color: var(--gold); margin: 8px 0; }
     .card ul { list-style: none; margin: 12px 0 18px; color: var(--muted); font-size: 0.92rem; }
@@ -88,19 +52,13 @@
     .card ul li::before { content: "✔ "; color: var(--green); font-weight: bold; }
 
     .cat-grid { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
-    .cat-chip {
-      background: var(--card2); border: 1px solid var(--border); padding: 6px 12px;
-      border-radius: 20px; font-size: 0.85rem; cursor: pointer; user-select: none;
-    }
+    .cat-chip { background: var(--card2); border: 1px solid var(--border); padding: 6px 12px; border-radius: 20px; font-size: 0.85rem; cursor: pointer; user-select: none; }
     .cat-chip.active { background: var(--gold); color: #000; font-weight: 700; border-color: var(--gold); }
 
     .form-group { margin-bottom: 14px; }
     .form-group label { display: block; font-size: 0.88rem; color: var(--muted); margin-bottom: 5px; }
     .form-group input, .form-group select, .form-group textarea { width: 100%; }
-    .easypaisa-box {
-      background: rgba(34, 197, 94, 0.1); border: 1px solid var(--green);
-      padding: 14px; border-radius: 10px; margin-bottom: 16px;
-    }
+    .easypaisa-box { background: rgba(34, 197, 94, 0.1); border: 1px solid var(--green); padding: 14px; border-radius: 10px; margin-bottom: 16px; }
     .easypaisa-box h4 { color: var(--green); margin-bottom: 4px; }
 
     .panel { display: none; }
@@ -109,21 +67,32 @@
     .tab-btn { background: var(--card2); color: var(--text); border: 1px solid var(--border); padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; }
     .tab-btn.active { background: var(--gold); color: #000; border-color: var(--gold); }
 
-    .user-item {
-      background: var(--card2); border: 1px solid var(--border); border-radius: 10px;
-      padding: 14px; margin-bottom: 12px; display: flex; justify-content: space-between;
-      flex-wrap: wrap; gap: 12px; align-items: flex-start;
-    }
+    .user-item { background: var(--card2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 10px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; align-items: flex-start; }
+    .approved-row { background: var(--card2); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px; overflow: hidden; }
+    .approved-head { padding: 12px 16px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-weight: 700; }
+    .approved-head:hover { background: rgba(245,179,1,0.08); }
+    .approved-body { padding: 16px; border-top: 1px solid var(--border); background: var(--card); display: none; }
+    .approved-body.open { display: block; }
+
+    .today-pill { padding: 4px 10px; border-radius: 14px; font-size: 0.78rem; font-weight: 700; }
+    .today-done { background: rgba(34,197,94,0.18); color: var(--green); border: 1px solid rgba(34,197,94,0.4); }
+    .today-pending { background: rgba(239,68,68,0.18); color: #fca5a5; border: 1px solid rgba(239,68,68,0.4); }
+
+    .quick-send-box { background: var(--card2); border: 1px solid var(--gold); border-radius: 10px; padding: 14px; margin-top: 14px; }
+    .sent-history { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 10px; font-size: 0.84rem; }
+    .sent-history-item { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 6px 0; border-bottom: 1px dashed var(--border); }
+
     .status-pill { padding: 3px 10px; border-radius: 12px; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; }
     .status-pending { background: rgba(245,179,1,0.2); color: var(--gold); }
     .status-approved { background: rgba(34,197,94,0.2); color: var(--green); }
     .status-rejected { background: rgba(239,68,68,0.2); color: var(--red); }
 
-    .video-card {
-      background: var(--card2); border: 1px solid var(--border); border-radius: 10px;
-      padding: 14px; margin-bottom: 10px; display: flex; justify-content: space-between;
-      align-items: center; flex-wrap: wrap; gap: 10px;
-    }
+    .vid-thumb-card { background: var(--card2); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+    .vid-thumb-card img { width: 100%; height: 140px; object-fit: cover; background: #000; }
+    .vid-thumb-info { padding: 10px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+    .vid-thumb-title { font-size: 0.85rem; font-weight: 600; word-break: break-word; }
+
+    .video-card { background: var(--card2); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
     .timer { color: var(--red); font-weight: 700; font-size: 0.85rem; }
     .thumb-preview { max-width: 120px; max-height: 120px; border-radius: 8px; border: 1px solid var(--border); cursor: pointer; object-fit: cover; }
 
@@ -131,21 +100,10 @@
     .alert-info { background: rgba(245,179,1,0.12); border: 1px solid var(--gold); color: var(--gold); }
     .alert-danger { background: rgba(239,68,68,0.15); border: 1px solid var(--red); color: #fca5a5; }
     .alert-success { background: rgba(34,197,94,0.15); border: 1px solid var(--green); color: #86efac; }
-
     .hidden { display: none !important; }
 
-    .float-wa {
-      position: fixed; bottom: 18px; right: 18px; z-index: 200;
-      background: #25D366; color: #000; font-weight: 800;
-      padding: 12px 18px; border-radius: 30px; box-shadow: 0 4px 16px rgba(0,0,0,0.4);
-      display: flex; align-items: center; gap: 8px;
-    }
-
-    footer {
-      text-align: center; color: var(--muted); font-size: 0.88rem;
-      margin-top: 50px; padding: 24px 16px; border-top: 1px solid var(--border);
-      background: var(--card);
-    }
+    .float-wa { position: fixed; bottom: 18px; right: 18px; z-index: 200; background: #25D366; color: #000; font-weight: 800; padding: 12px 18px; border-radius: 30px; box-shadow: 0 4px 16px rgba(0,0,0,0.4); display: flex; align-items: center; gap: 8px; }
+    footer { text-align: center; color: var(--muted); font-size: 0.88rem; margin-top: 50px; padding: 24px 16px; border-top: 1px solid var(--border); background: var(--card); }
   </style>
 </head>
 <body>
@@ -242,23 +200,14 @@
           <h4>EasyPaisa Payment Details</h4>
           <p><strong>Account Title:</strong> <span id="epNameDisplay">Sohail Ahmad (M Studio)</span></p>
           <p><strong>EasyPaisa Number:</strong> <span id="epNumDisplay">03409907967</span></p>
-          <small style="color:var(--muted)">Payment bhej kar screenshot neeche upload karein. Rs. 600 wale members ka apne naam se personal Google Drive folder ban jayega.</small>
+          <small style="color:var(--muted)">Payment bhej kar screenshot neeche upload karein.</small>
         </div>
 
         <form id="regForm" onsubmit="submitRegistration(event)">
           <div class="grid">
-            <div class="form-group">
-              <label>Full Name *</label>
-              <input type="text" id="regName" required placeholder="Apna naam likhein">
-            </div>
-            <div class="form-group">
-              <label>WhatsApp / Phone Number *</label>
-              <input type="text" id="regPhone" required placeholder="03XXXXXXXXX">
-            </div>
-            <div class="form-group">
-              <label>Create 4-Digit Login PIN *</label>
-              <input type="password" id="regPin" maxlength="4" pattern="\d{4}" required placeholder="e.g. 4545">
-            </div>
+            <div class="form-group"><label>Full Name *</label><input type="text" id="regName" required placeholder="Apna naam likhein"></div>
+            <div class="form-group"><label>WhatsApp / Phone Number *</label><input type="text" id="regPhone" required placeholder="03XXXXXXXXX"></div>
+            <div class="form-group"><label>Create 4-Digit Login PIN *</label><input type="password" id="regPin" maxlength="4" pattern="\d{4}" required placeholder="e.g. 4545"></div>
             <div class="form-group">
               <label>Select Service *</label>
               <select id="regService" required>
@@ -267,17 +216,8 @@
               </select>
             </div>
           </div>
-
-          <div class="form-group">
-            <label>Select Video Categories (Choose any from 9):</label>
-            <div class="cat-grid" id="catSelector"></div>
-          </div>
-
-          <div class="form-group">
-            <label>Upload EasyPaisa Payment Screenshot *</label>
-            <input type="file" id="regScreenshot" accept="image/*" required>
-          </div>
-
+          <div class="form-group"><label>Select Video Categories (Choose any from 9):</label><div class="cat-grid" id="catSelector"></div></div>
+          <div class="form-group"><label>Upload EasyPaisa Payment Screenshot *</label><input type="file" id="regScreenshot" accept="image/*" required></div>
           <button type="submit" class="btn" id="regSubmitBtn">Submit Registration</button>
         </form>
         <div id="regMsg" style="margin-top:14px;"></div>
@@ -290,14 +230,8 @@
     <section>
       <h3 class="sec-title">Member Portal</h3>
       <div id="memberLoginBox" class="card" style="max-width:450px;margin:0 auto;">
-        <div class="form-group">
-          <label>Phone Number</label>
-          <input type="text" id="memPhone" placeholder="03XXXXXXXXX">
-        </div>
-        <div class="form-group">
-          <label>4-Digit PIN</label>
-          <input type="password" id="memPin" maxlength="4" placeholder="****">
-        </div>
+        <div class="form-group"><label>Phone Number</label><input type="text" id="memPhone" placeholder="03XXXXXXXXX"></div>
+        <div class="form-group"><label>4-Digit PIN</label><input type="password" id="memPin" maxlength="4" placeholder="****"></div>
         <button class="btn" id="memLoginBtn" style="width:100%;justify-content:center" onclick="memberLogin()">Login to Portal</button>
         <div id="memLoginMsg" style="margin-top:10px;"></div>
       </div>
@@ -310,7 +244,7 @@
               <small id="memServiceInfo" style="color:var(--muted)"></small>
             </div>
             <div style="display:flex;gap:8px;">
-              <button class="btn btn-outline btn-sm" onclick="refreshMemberData()">Refresh</button>
+              <button class="btn btn-outline btn-sm" onclick="refreshMemberData()">🔄 Refresh</button>
               <button class="btn btn-outline btn-sm" onclick="memberLogout()">Logout</button>
             </div>
           </div>
@@ -326,110 +260,86 @@
       <h3 class="sec-title">Admin Dashboard</h3>
 
       <div id="adminLoginBox" class="card" style="max-width:400px;margin:0 auto;">
-        <div class="form-group">
-          <label>Enter Admin PIN (Default: 1234)</label>
-          <input type="password" id="adminPinInput" placeholder="****">
-        </div>
+        <div class="form-group"><label>Enter Admin PIN (Default: 1234)</label><input type="password" id="adminPinInput" placeholder="****"></div>
         <button class="btn" id="adminLoginBtn" style="width:100%;justify-content:center" onclick="adminLogin()">Unlock Admin Panel</button>
         <div id="adminLoginMsg" style="margin-top:10px;"></div>
       </div>
 
       <div id="adminDashboard" class="hidden">
         <div class="tabs">
-          <button class="tab-btn active" onclick="switchAdminTab('tab1', this)">1. Users & Approvals</button>
-          <button class="tab-btn" onclick="switchAdminTab('tab2', this)">2. Send Daily Videos</button>
+          <button class="tab-btn active" onclick="switchAdminTab('tab1', this)">1. Users & Daily Send</button>
+          <button class="tab-btn" onclick="switchAdminTab('tab2', this)">2. Upload & Video Library</button>
           <button class="tab-btn" onclick="switchAdminTab('tab3', this)">3. Overview</button>
-          <button class="tab-btn" onclick="switchAdminTab('tab4', this)">4. Logo, Founder, Rates & Cloud</button>
+          <button class="tab-btn" onclick="switchAdminTab('tab4', this)">4. Logo, Founder & Rates</button>
           <button class="btn btn-outline btn-sm" style="margin-left:auto" onclick="adminLogout()">Logout</button>
         </div>
 
+        <!-- Tab 1: Pending + Approved Names with Daily Tracker & Direct Send -->
         <div id="admin-tab1" class="admin-tab">
           <div style="margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;">
-            <h4>Registered Customers</h4>
+            <h4>Pending Approvals</h4>
             <button class="btn btn-outline btn-sm" id="refreshBtn" onclick="manualRefresh()">🔄 Refresh Data</button>
           </div>
-          <div id="adminUsersList"></div>
+          <div id="adminPendingList"></div>
+
+          <h4 style="margin:24px 0 10px;color:var(--green);">Approved Members — Click Name to View Details & Send Video</h4>
+          <div id="adminApprovedList"></div>
         </div>
 
+        <!-- Tab 2: Upload + Library -->
         <div id="admin-tab2" class="admin-tab hidden">
-          <div class="card">
-            <h4 style="margin-bottom:12px;">Send Video to Approved Member (72-Hour Auto-Delete)</h4>
-            <div class="form-group">
-              <label>Select Approved Member</label>
-              <select id="vidUserSelect"></select>
-            </div>
+          <div class="card" style="margin-bottom:20px;">
+            <h4 style="margin-bottom:10px;color:var(--gold);">Upload Video to Google Drive (No MB Limit)</h4>
             <div class="grid">
-              <div class="form-group">
-                <label>Video Title</label>
-                <input type="text" id="vidTitle" placeholder="e.g. Daily Short #1">
-              </div>
               <div class="form-group">
                 <label>Video Type</label>
-                <select id="vidType">
-                  <option value="Short Video">Short Video</option>
-                  <option value="Long Video">Long Video</option>
+                <select id="upCategory">
+                  <option value="Short Video">Short Video (M_Studio_Shorts)</option>
+                  <option value="Long Video">Long Video (M_Studio_Longs)</option>
                 </select>
               </div>
+              <div class="form-group">
+                <label>Select Video File</label>
+                <input type="file" id="upVideoFile" accept="video/*">
+              </div>
             </div>
-            <div class="form-group">
-              <label>Google Drive Video Link</label>
-              <input type="url" id="vidLink" placeholder="https://drive.google.com/...">
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+              <button class="btn" id="upVidBtn" onclick="uploadVideoToDrive()">⬆ Upload to Drive</button>
+              <a id="openShortsFolder" href="#" target="_blank" class="btn btn-outline btn-sm">📂 Open Shorts Drive Folder</a>
+              <a id="openLongsFolder" href="#" target="_blank" class="btn btn-outline btn-sm">📂 Open Longs Drive Folder</a>
             </div>
-            <button class="btn" id="vidSendBtn" onclick="sendDailyVideo()">Send Video Now</button>
-            <div id="vidSendMsg" style="margin-top:10px;"></div>
+            <div id="upVidMsg" style="margin-top:10px;"></div>
           </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <h4 style="color:var(--gold);">📂 Short Videos Library (Auto-Delete 72h)</h4>
+            <button class="btn btn-outline btn-sm" onclick="manualRefresh()">🔄 Refresh Library</button>
+          </div>
+          <div class="grid" id="shortsLibGrid" style="margin-bottom:24px;"></div>
+
+          <h4 style="color:var(--gold);margin-bottom:10px;">📂 Long Videos Library (Auto-Delete 72h)</h4>
+          <div class="grid" id="longsLibGrid"></div>
         </div>
 
-        <div id="admin-tab3" class="admin-tab hidden">
-          <div class="grid" id="adminStats"></div>
-        </div>
+        <!-- Tab 3: Overview -->
+        <div id="admin-tab3" class="admin-tab hidden"><div class="grid" id="adminStats"></div></div>
 
+        <!-- Tab 4: Settings -->
         <div id="admin-tab4" class="admin-tab hidden">
           <div class="card">
-            <h4 style="margin-bottom:14px;">Branding, Rates, WhatsApp & Google Sheet Sync</h4>
+            <h4 style="margin-bottom:14px;">Branding, Rates & WhatsApp</h4>
             <div class="grid">
-              <div class="form-group">
-                <label>Studio Name</label>
-                <input type="text" id="setStudioName">
-              </div>
-              <div class="form-group">
-                <label>Founder Name</label>
-                <input type="text" id="setFounderName">
-              </div>
-              <div class="form-group">
-                <label>Monthly Subscription Rate (Rs.)</label>
-                <input type="text" id="setRateMonthly">
-              </div>
-              <div class="form-group">
-                <label>UK TikTok Rate (Rs.)</label>
-                <input type="text" id="setRateTiktok">
-              </div>
-              <div class="form-group">
-                <label>EasyPaisa Account Title</label>
-                <input type="text" id="setEpName">
-              </div>
-              <div class="form-group">
-                <label>EasyPaisa & Studio WhatsApp Number</label>
-                <input type="text" id="setEpNum">
-              </div>
-              <div class="form-group">
-                <label>Personal WhatsApp Number (Footer)</label>
-                <input type="text" id="setPersonalWa">
-              </div>
-              <div class="form-group">
-                <label>Change Admin PIN</label>
-                <input type="text" id="setAdminPin" maxlength="12">
-              </div>
-              <div class="form-group">
-                <label>Upload M Studio Logo</label>
-                <input type="file" id="setLogoFile" accept="image/*">
-              </div>
-              <div class="form-group">
-                <label>Upload Founder Sohail Ahmad Photo</label>
-                <input type="file" id="setFounderFile" accept="image/*">
-              </div>
+              <div class="form-group"><label>Studio Name</label><input type="text" id="setStudioName"></div>
+              <div class="form-group"><label>Founder Name</label><input type="text" id="setFounderName"></div>
+              <div class="form-group"><label>Monthly Subscription Rate (Rs.)</label><input type="text" id="setRateMonthly"></div>
+              <div class="form-group"><label>UK TikTok Rate (Rs.)</label><input type="text" id="setRateTiktok"></div>
+              <div class="form-group"><label>EasyPaisa Account Title</label><input type="text" id="setEpName"></div>
+              <div class="form-group"><label>EasyPaisa & Studio WhatsApp</label><input type="text" id="setEpNum"></div>
+              <div class="form-group"><label>Personal WhatsApp (Footer)</label><input type="text" id="setPersonalWa"></div>
+              <div class="form-group"><label>Change Admin PIN</label><input type="text" id="setAdminPin" maxlength="12"></div>
+              <div class="form-group"><label>Upload M Studio Logo</label><input type="file" id="setLogoFile" accept="image/*"></div>
+              <div class="form-group"><label>Upload Founder Sohail Ahmad Photo</label><input type="file" id="setFounderFile" accept="image/*"></div>
             </div>
-
             <div class="form-group">
               <label>4 Example Commercial Ad Links</label>
               <div class="grid">
@@ -439,12 +349,7 @@
                 <input type="url" id="setAd4" placeholder="Ad Video 4 Link">
               </div>
             </div>
-
-            <div class="form-group" style="border-top:1px solid var(--border);padding-top:14px;margin-top:14px;">
-              <label style="color:var(--gold);font-weight:700;">Google Apps Script Web App URL (Auto-Connected)</label>
-              <input type="url" id="setApiUrl">
-            </div>
-
+            <div class="form-group"><label style="color:var(--gold)">Google Apps Script Web App URL</label><input type="url" id="setApiUrl"></div>
             <button class="btn" id="saveSetBtn" onclick="saveSettings()">Save All Settings</button>
             <div id="setSaveMsg" style="margin-top:10px;"></div>
           </div>
@@ -452,7 +357,6 @@
       </div>
     </section>
   </div>
-
 </div>
 
 <a id="floatWaBtn" href="https://wa.me/923409907967" target="_blank" class="float-wa">💬 WhatsApp</a>
@@ -469,13 +373,7 @@
 
 <script>
   const DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycbzWRRDw-Lva-wbpX6kbe_qyooUReZ5KMamVrzRgBAt8hlwJH3mLGlRJ_dE536hkhOQgfg/exec";
-
-  const CATEGORIES = [
-    "Islamic / Naat", "Romantic / Songs", "Cricket / Sports",
-    "Comedy / Funny", "Motivation / Quotes", "Nature / Aesthetic",
-    "Tech / AI", "Gaming", "Regional / Cultural"
-  ];
-
+  const CATEGORIES = ["Islamic / Naat", "Romantic / Songs", "Cricket / Sports", "Comedy / Funny", "Motivation / Quotes", "Nature / Aesthetic", "Tech / AI", "Gaming", "Regional / Cultural"];
   const TRANSLATIONS = {
     en: { tagline:"Copyright-Free Videos & UK TikTok", navHome:"Home", navMember:"Member Portal", navAdmin:"Admin Panel", heroBadge:"100% Copyright-Free Content • Daily Delivery", heroTitle:"Grow Your YouTube & TikTok With M Studio", heroDesc:"Get daily copyright-free Short & Long videos in your personal Google Drive folder, or buy a verified UK TikTok account.", heroBtn:"Join Now / Order", pkgTitle:"Our Packages", pkg1Name:"Monthly Video Subscription", pkg2Name:"UK TikTok Account", adsTitle:"Commercial Ads & Shop Promotions", regTitle:"Register & Submit Payment" },
     ur: { tagline:"کاپی رائٹ فری ویڈیوز اور یوکے ٹک ٹاک", navHome:"ہوم", navMember:"ممبر پورٹل", navAdmin:"ایڈمن پینل", heroBadge:"100% کاپی رائٹ فری • روزانہ ڈیلیوری", heroTitle:"ایم اسٹوڈیو کے ساتھ اپنا یوٹیوب اور ٹک ٹاک گرو کریں", heroDesc:"اپنے ذاتی گوگل ڈرائیو فولڈر میں روزانہ کاپی رائٹ فری شارٹ اور لانگ ویڈیوز حاصل کریں، یا یوکے ٹک ٹاک اکاؤنٹ خریدیں۔", heroBtn:"ابھی جوائن کریں", pkgTitle:"ہمارے پیکجز", pkg1Name:"ماہانہ ویڈیو سبسکرپشن", pkg2Name:"یوکے ٹک ٹاک اکاؤنٹ", adsTitle:"تجارتی اشتہارات", regTitle:"رجسٹریشن اور پیمنٹ جمع کرائیں" },
@@ -488,44 +386,40 @@
   let savedSettings = JSON.parse(localStorage.getItem("mstudio_settings") || "null");
   let state = {
     users: JSON.parse(localStorage.getItem("mstudio_users") || "[]"),
+    library: { shorts: { folderUrl: "#", videos: [] }, longs: { folderUrl: "#", videos: [] } },
     settings: Object.assign({
-      studioName: "M STUDIO",
-      founderName: "Sohail Ahmad",
-      adminPin: "1234",
-      rateMonthly: "600",
-      rateTiktok: "1,000",
-      epName: "Sohail Ahmad (M Studio)",
-      epNum: "03409907967",
-      personalWa: "03335053180",
+      studioName: "M STUDIO", founderName: "Sohail Ahmad", adminPin: "1234",
+      rateMonthly: "600", rateTiktok: "1,000", epName: "Sohail Ahmad (M Studio)",
+      epNum: "03409907967", personalWa: "03335053180",
       logo: "https://via.placeholder.com/100/141824/f5b301?text=M",
       founder: "https://via.placeholder.com/120/141824/f5b301?text=SA",
-      ads: ["", "", "", ""],
-      apiUrl: DEFAULT_API_URL
+      ads: ["", "", "", ""], apiUrl: DEFAULT_API_URL
     }, savedSettings || {})
   };
   if (!state.settings.apiUrl) state.settings.apiUrl = DEFAULT_API_URL;
 
   let selectedCategories = [];
   let currentMember = null;
+  let openApprovedId = null;
 
-  function toWaLink(num) {
-    let clean = String(num || "").replace(/\D/g, "");
-    if (clean.startsWith("0")) clean = "92" + clean.slice(1);
-    return "https://wa.me/" + clean;
+  function toWaLink(num) { let c = String(num || "").replace(/\D/g, ""); if (c.startsWith("0")) c = "92" + c.slice(1); return "https://wa.me/" + c; }
+  function extractDriveId(url) { const m = String(url || "").match(/[?&]id=([a-zA-Z0-9_-]+)/) || String(url || "").match(/\/d\/([a-zA-Z0-9_-]+)/); return m ? m[1] : null; }
+  function fixDriveImg(url) { const id = extractDriveId(url); return id ? "https://lh3.googleusercontent.com/d/" + id : (url || ""); }
+  function getDirectDownloadUrl(url) { const id = extractDriveId(url); return id ? "https://drive.google.com/uc?export=download&id=" + id : url; }
+
+  function formatShortDate(ts) {
+    const d = new Date(ts);
+    return d.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  }
+  function formatDateTime(ts) {
+    const d = new Date(ts);
+    return d.toLocaleDateString("en-GB", { day: "numeric", month: "short" }) + ", " + d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+  }
+  function isSameDay(ts1, ts2) {
+    const a = new Date(ts1), b = new Date(ts2);
+    return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
   }
 
-  // Har mobile par Google Drive images show karne ke liye direct reliable link
-  function fixDriveImg(url) {
-    if (!url) return "";
-    const str = String(url);
-    if (str.includes("drive.google.com")) {
-      const m = str.match(/[?&]id=([a-zA-Z0-9_-]+)/) || str.match(/\/d\/([a-zA-Z0-9_-]+)/);
-      if (m) return "https://lh3.googleusercontent.com/d/" + m[1];
-    }
-    return str;
-  }
-
-  // Image ko chhota (compress) kar ke fast upload karne ka function
   function compressImage(file, maxWidth, quality) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
@@ -533,35 +427,26 @@
         const img = new Image();
         img.onload = () => {
           let w = img.width, h = img.height;
-          if (w > maxWidth) {
-            h = Math.round((h * maxWidth) / w);
-            w = maxWidth;
-          }
+          if (w > maxWidth) { h = Math.round((h * maxWidth) / w); w = maxWidth; }
           const canvas = document.createElement("canvas");
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, w, h);
+          canvas.width = w; canvas.height = h;
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
           resolve(canvas.toDataURL("image/jpeg", quality));
         };
-        img.onerror = reject;
-        img.src = e.target.result;
+        img.onerror = reject; img.src = e.target.result;
       };
-      reader.onerror = reject;
-      reader.readAsDataURL(file);
+      reader.onerror = reject; reader.readAsDataURL(file);
     });
   }
 
-  window.onload = async () => {
-    renderCategories();
-    applySettingsToUI();
-    await syncFromCloud();
-  };
-
-  function saveLocal() {
-    localStorage.setItem("mstudio_users", JSON.stringify(state.users));
-    localStorage.setItem("mstudio_settings", JSON.stringify(state.settings));
+  function fileToBase64(file) {
+    return new Promise((resolve, reject) => {
+      const r = new FileReader(); r.onload = () => resolve(r.result); r.onerror = reject; r.readAsDataURL(file);
+    });
   }
+
+  window.onload = async () => { renderCategories(); applySettingsToUI(); await syncFromCloud(); };
+  function saveLocal() { localStorage.setItem("mstudio_users", JSON.stringify(state.users)); localStorage.setItem("mstudio_settings", JSON.stringify(state.settings)); }
 
   async function syncFromCloud() {
     const url = state.settings.apiUrl || DEFAULT_API_URL;
@@ -569,72 +454,34 @@
       const res = await fetch(url + "?t=" + Date.now());
       const data = await res.json();
       if (data.users) state.users = data.users.reverse();
-      if (data.settings) {
-        state.settings = Object.assign({}, state.settings, data.settings, { apiUrl: url });
-      }
-      saveLocal();
-      applySettingsToUI();
+      if (data.settings) state.settings = Object.assign({}, state.settings, data.settings, { apiUrl: url });
+      if (data.library) state.library = data.library;
+      saveLocal(); applySettingsToUI();
       if (!document.getElementById("adminDashboard").classList.contains("hidden")) {
-        renderAdminUsers();
-        renderAdminStats();
+        renderAdminUsers(); renderAdminStats(); renderVideoLibrary();
       }
     } catch (e) { console.log("Sync error:", e); }
   }
 
   async function manualRefresh() {
     const btn = document.getElementById("refreshBtn");
-    btn.disabled = true; btn.innerText = "Refreshing...";
+    if (btn) { btn.disabled = true; btn.innerText = "Refreshing..."; }
     await syncFromCloud();
-    btn.disabled = false; btn.innerText = "🔄 Refresh Data";
+    if (btn) { btn.disabled = false; btn.innerText = "🔄 Refresh Data"; }
   }
 
   async function postToCloud(payload) {
     const url = state.settings.apiUrl || DEFAULT_API_URL;
     try {
-      await fetch(url, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
-      });
+      await fetch(url, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
     } catch (e) { console.log("Post error:", e); }
   }
 
-  function showView(name) {
-    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-    document.getElementById("view-" + name).classList.add("active");
-    window.scrollTo(0, 0);
-  }
-
-  function changeLang(lang) {
-    const t = TRANSLATIONS[lang] || TRANSLATIONS.en;
-    document.querySelectorAll("[data-i18n]").forEach(el => {
-      const key = el.getAttribute("data-i18n");
-      if (t[key]) el.innerText = t[key];
-    });
-    document.body.dir = (lang === "ur" || lang === "ps" || lang === "ar" || lang === "pa") ? "rtl" : "ltr";
-  }
-
-  function selectService(srv) {
-    document.getElementById("regService").value = srv;
-    document.getElementById("registerSec").scrollIntoView({ behavior: "smooth" });
-  }
-
-  function renderCategories() {
-    document.getElementById("catSelector").innerHTML = CATEGORIES.map(c =>
-      `<div class="cat-chip" onclick="toggleCat(this, '${c}')">${c}</div>`
-    ).join("");
-  }
-
-  function toggleCat(el, cat) {
-    if (selectedCategories.includes(cat)) {
-      selectedCategories = selectedCategories.filter(x => x !== cat);
-      el.classList.remove("active");
-    } else {
-      selectedCategories.push(cat);
-      el.classList.add("active");
-    }
-  }
+  function showView(name) { document.querySelectorAll(".panel").forEach(p => p.classList.remove("active")); document.getElementById("view-" + name).classList.add("active"); window.scrollTo(0, 0); }
+  function changeLang(lang) { const t = TRANSLATIONS[lang] || TRANSLATIONS.en; document.querySelectorAll("[data-i18n]").forEach(el => { const k = el.getAttribute("data-i18n"); if (t[k]) el.innerText = t[k]; }); document.body.dir = (lang === "ur" || lang === "ps" || lang === "ar" || lang === "pa") ? "rtl" : "ltr"; }
+  function selectService(srv) { document.getElementById("regService").value = srv; document.getElementById("registerSec").scrollIntoView({ behavior: "smooth" }); }
+  function renderCategories() { document.getElementById("catSelector").innerHTML = CATEGORIES.map(c => `<div class="cat-chip" onclick="toggleCat(this, '${c}')">${c}</div>`).join(""); }
+  function toggleCat(el, cat) { if (selectedCategories.includes(cat)) { selectedCategories = selectedCategories.filter(x => x !== cat); el.classList.remove("active"); } else { selectedCategories.push(cat); el.classList.add("active"); } }
 
   function applySettingsToUI() {
     const s = state.settings;
@@ -648,68 +495,36 @@
     document.getElementById("rateTiktokDisplay").innerText = s.rateTiktok || "1,000";
     document.getElementById("epNameDisplay").innerText = s.epName;
     document.getElementById("epNumDisplay").innerText = s.epNum;
-
     const studioWa = toWaLink(s.epNum);
     document.getElementById("heroWaBtn").href = studioWa;
     document.getElementById("floatWaBtn").href = studioWa;
     document.getElementById("adsWaBtn").href = studioWa + "?text=Assalam%20o%20Alaikum%2C%20mujhe%20Commercial%20Ad%20banwana%20hai";
-
     const pWa = s.personalWa || "03335053180";
-    const ftrWa = document.getElementById("ftrPersonalWaLink");
-    ftrWa.innerText = pWa;
-    ftrWa.href = toWaLink(pWa);
-
-    const adsGrid = document.getElementById("adsGrid");
+    document.getElementById("ftrPersonalWaLink").innerText = pWa;
+    document.getElementById("ftrPersonalWaLink").href = toWaLink(pWa);
     const validAds = (s.ads || []).filter(l => l && l.trim() !== "");
-    if (validAds.length === 0) {
-      adsGrid.innerHTML = `<div class="card" style="color:var(--muted)">Apni dukaan ya karobar ka 1-minute commercial ad banwane ke liye upar WhatsApp button par rabta karein.</div>`;
-    } else {
-      adsGrid.innerHTML = validAds.map((link, i) => `
-        <div class="card">
-          <h4>Commercial Ad Demo #${i + 1}</h4>
-          <p style="color:var(--muted);font-size:0.88rem;margin:8px 0 14px;">Watch our sample promotional ad video.</p>
-          <a href="${link}" target="_blank" class="btn btn-sm">Watch Ad Video</a>
-        </div>
-      `).join("");
-    }
+    document.getElementById("adsGrid").innerHTML = validAds.length === 0
+      ? `<div class="card" style="color:var(--muted)">Apni dukaan ya karobar ka commercial ad banwane ke liye upar WhatsApp button par rabta karein.</div>`
+      : validAds.map((link, i) => `<div class="card"><h4>Commercial Ad Demo #${i + 1}</h4><p style="color:var(--muted);font-size:0.88rem;margin:8px 0 14px;">Watch our sample promotional ad video.</p><a href="${link}" target="_blank" class="btn btn-sm">Watch Ad Video</a></div>`).join("");
   }
 
   async function submitRegistration(e) {
     e.preventDefault();
     const btn = document.getElementById("regSubmitBtn");
     btn.disabled = true; btn.innerText = "Uploading Fast...";
-
     const file = document.getElementById("regScreenshot").files[0];
     const screenshot = file ? await compressImage(file, 800, 0.65) : "";
-
     const newUser = {
-      id: Date.now(),
-      name: document.getElementById("regName").value.trim(),
-      phone: document.getElementById("regPhone").value.trim(),
-      pin: document.getElementById("regPin").value.trim(),
-      service: document.getElementById("regService").value,
-      categories: [...selectedCategories],
-      screenshot: screenshot,
-      status: "pending",
-      driveLink: "",
-      videos: [],
-      createdAt: Date.now()
+      id: Date.now(), name: document.getElementById("regName").value.trim(),
+      phone: document.getElementById("regPhone").value.trim(), pin: document.getElementById("regPin").value.trim(),
+      service: document.getElementById("regService").value, categories: [...selectedCategories],
+      screenshot, status: "pending", driveLink: "", videos: [], createdAt: Date.now()
     };
-
-    state.users.unshift(newUser);
-    saveLocal();
+    state.users.unshift(newUser); saveLocal();
     await postToCloud({ action: "register", ...newUser });
-
-    document.getElementById("regForm").reset();
-    selectedCategories = [];
-    renderCategories();
+    document.getElementById("regForm").reset(); selectedCategories = []; renderCategories();
     btn.disabled = false; btn.innerText = "Submit Registration";
-
-    document.getElementById("regMsg").innerHTML = `
-      <div class="alert alert-success">
-        ✅ Registration submitted! Admin approval ke baad aap apne Phone aur PIN se <strong>Member Portal</strong> mein login kar sakte hain.
-      </div>
-    `;
+    document.getElementById("regMsg").innerHTML = `<div class="alert alert-success">✅ Registration submitted! Admin approval ke baad Member Portal mein login karein.</div>`;
   }
 
   async function memberLogin() {
@@ -717,15 +532,10 @@
     btn.disabled = true; btn.innerText = "Checking...";
     await syncFromCloud();
     btn.disabled = false; btn.innerText = "Login to Portal";
-
     const phone = document.getElementById("memPhone").value.trim();
     const pin = document.getElementById("memPin").value.trim();
     const user = state.users.find(u => String(u.phone).trim() === phone && String(u.pin).trim() === pin);
-
-    if (!user) {
-      document.getElementById("memLoginMsg").innerHTML = `<div class="alert alert-danger">Ghalat Phone Number ya PIN!</div>`;
-      return;
-    }
+    if (!user) { document.getElementById("memLoginMsg").innerHTML = `<div class="alert alert-danger">Ghalat Phone Number ya PIN!</div>`; return; }
     document.getElementById("memLoginMsg").innerHTML = "";
     currentMember = user;
     document.getElementById("memberLoginBox").classList.add("hidden");
@@ -741,52 +551,41 @@
     renderMemberDashboard();
   }
 
-  function memberLogout() {
-    currentMember = null;
-    document.getElementById("memberLoginBox").classList.remove("hidden");
-    document.getElementById("memberDashboard").classList.add("hidden");
-  }
+  function memberLogout() { currentMember = null; document.getElementById("memberLoginBox").classList.remove("hidden"); document.getElementById("memberDashboard").classList.add("hidden"); }
 
   function renderMemberDashboard() {
     if (!currentMember) return;
     document.getElementById("memWelcome").innerText = "Welcome, " + currentMember.name;
     document.getElementById("memServiceInfo").innerText = currentMember.service;
     const area = document.getElementById("memStatusArea");
-
-    if (currentMember.status === "pending") {
-      area.innerHTML = `<div class="alert alert-info">🔒 <strong>Account Locked (Pending Approval):</strong> Admin aap ka screenshot check kar raha hai.</div>`;
-      return;
-    }
-    if (currentMember.status === "rejected") {
-      area.innerHTML = `<div class="alert alert-danger">❌ <strong>Payment Rejected:</strong> Admin se WhatsApp par rabta karein.</div>`;
-      return;
-    }
+    if (currentMember.status === "pending") { area.innerHTML = `<div class="alert alert-info">🔒 <strong>Pending Approval:</strong> Admin aap ka screenshot check kar raha hai.</div>`; return; }
+    if (currentMember.status === "rejected") { area.innerHTML = `<div class="alert alert-danger">❌ <strong>Payment Rejected:</strong> Admin se WhatsApp par rabta karein.</div>`; return; }
 
     const now = Date.now();
-    const activeVideos = (currentMember.videos || []).filter(v => (now - v.sentAt) < 72 * 3600 * 1000);
-
-    let html = `
-      <div class="alert alert-success">✅ <strong>Account Active!</strong></div>
+    const activeVideos = (currentMember.videos || []).filter(v => (now - v.sentAt) < 72 * 3600 * 1000).reverse();
+    let html = `<div class="alert alert-success">✅ <strong>Account Active!</strong></div>
       ${currentMember.driveLink ? `<div style="margin-bottom:18px;"><a href="${currentMember.driveLink}" target="_blank" class="btn">📂 Open My Personal Google Drive Folder</a></div>` : ""}
-      <h4 style="margin-bottom:10px;">Your Daily Videos (Auto-Delete in 72 Hours)</h4>
-    `;
+      <h4 style="margin-bottom:10px;">Your Private Videos (Auto-Delete in 72 Hours)</h4>`;
 
     if (activeVideos.length === 0) {
-      html += `<p style="color:var(--muted)">Abhi koi nayi video nahi aayi. Admin rozana yahan videos bhejega.</p>`;
+      html += `<p style="color:var(--muted)">Abhi koi nayi video nahi aayi.</p>`;
     } else {
       html += activeVideos.map(v => {
         const leftMs = (72 * 3600 * 1000) - (now - v.sentAt);
-        const hrs = Math.floor(leftMs / 3600000);
-        const mins = Math.floor((leftMs % 3600000) / 60000);
+        const hrs = Math.floor(leftMs / 3600000), mins = Math.floor((leftMs % 3600000) / 60000);
+        const dlUrl = getDirectDownloadUrl(v.link);
         return `
           <div class="video-card">
             <div>
               <strong>${v.title}</strong> <span class="badge" style="margin:0 6px;">${v.type}</span>
+              <div style="font-size:0.8rem;color:var(--muted);">Sent: ${formatDateTime(v.sentAt)}</div>
               <div class="timer">⏳ Expires in: ${hrs}h ${mins}m</div>
             </div>
-            <a href="${v.link}" target="_blank" class="btn btn-sm">Download Video</a>
-          </div>
-        `;
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a href="${dlUrl}" target="_blank" class="btn btn-green btn-sm">⬇ Download (1080p HD)</a>
+              <a href="${v.link}" target="_blank" class="btn btn-outline btn-sm">▶ Watch (720p / 1080p)</a>
+            </div>
+          </div>`;
       }).join("");
     }
     area.innerHTML = html;
@@ -797,133 +596,240 @@
     btn.disabled = true; btn.innerText = "Unlocking...";
     await syncFromCloud();
     btn.disabled = false; btn.innerText = "Unlock Admin Panel";
-
     const pin = document.getElementById("adminPinInput").value.trim();
-    if (pin !== String(state.settings.adminPin)) {
-      document.getElementById("adminLoginMsg").innerHTML = `<div class="alert alert-danger">Wrong Admin PIN!</div>`;
-      return;
-    }
+    if (pin !== String(state.settings.adminPin)) { document.getElementById("adminLoginMsg").innerHTML = `<div class="alert alert-danger">Wrong Admin PIN!</div>`; return; }
     document.getElementById("adminLoginMsg").innerHTML = "";
     document.getElementById("adminLoginBox").classList.add("hidden");
     document.getElementById("adminDashboard").classList.remove("hidden");
-    loadAdminFields();
-    renderAdminUsers();
-    renderAdminStats();
+    loadAdminFields(); renderAdminUsers(); renderAdminStats(); renderVideoLibrary();
   }
 
-  function adminLogout() {
-    document.getElementById("adminLoginBox").classList.remove("hidden");
-    document.getElementById("adminDashboard").classList.add("hidden");
-    document.getElementById("adminPinInput").value = "";
-  }
+  function adminLogout() { document.getElementById("adminLoginBox").classList.remove("hidden"); document.getElementById("adminDashboard").classList.add("hidden"); document.getElementById("adminPinInput").value = ""; }
 
   function switchAdminTab(tabId, btn) {
     document.querySelectorAll(".admin-tab").forEach(t => t.classList.add("hidden"));
     document.getElementById("admin-" + tabId).classList.remove("hidden");
     document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
-    if (tabId === "tab2") populateVideoUsers();
+    if (tabId === "tab2") renderVideoLibrary();
     if (tabId === "tab3") renderAdminStats();
   }
 
+  function toggleApprovedDetails(id) {
+    openApprovedId = (String(openApprovedId) === String(id)) ? null : id;
+    document.querySelectorAll(".approved-body").forEach(b => b.classList.remove("open"));
+    if (openApprovedId) {
+      const el = document.getElementById("app-body-" + openApprovedId);
+      if (el) el.classList.add("open");
+    }
+  }
+
   function renderAdminUsers() {
-    const list = document.getElementById("adminUsersList");
-    if (state.users.length === 0) {
-      list.innerHTML = `<div class="card" style="color:var(--muted)">Abhi koi customer register nahi hua.</div>`;
-      return;
-    }
-    list.innerHTML = state.users.map(u => {
-      const imgUrl = fixDriveImg(u.screenshot);
-      return `
-      <div class="user-item">
-        <div style="flex:1;min-width:240px;">
-          <div style="margin-bottom:6px;">
-            <strong>${u.name}</strong> (${u.phone}) — PIN: <code>${u.pin}</code>
-            <span class="status-pill status-${u.status}" style="margin-left:8px;">${u.status}</span>
-          </div>
-          <div style="font-size:0.85rem;color:var(--muted);margin-bottom:8px;">
-            Service: <strong>${u.service}</strong><br>
-            Categories: ${(u.categories || []).join(", ") || "None"}
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-            <input type="url" id="drv-${u.id}" value="${u.driveLink || ""}" placeholder="Personal Google Drive Folder Link" style="flex:1;min-width:200px;">
-            <button class="btn btn-green btn-sm" onclick="updateUserStatus(${u.id}, 'approved')">Approve</button>
-            <button class="btn btn-outline btn-sm" onclick="updateUserStatus(${u.id}, 'rejected')">Reject</button>
-            <button class="btn btn-red btn-sm" onclick="deleteUser(${u.id})">Delete</button>
-          </div>
-        </div>
-        <div>
-          ${imgUrl ? `<a href="${imgUrl}" target="_blank"><img src="${imgUrl}" class="thumb-preview" title="Click to view full screenshot"></a>` : "<small>No Screenshot</small>"}
-        </div>
-      </div>
-    `;
-    }).join("");
-  }
-
-  async function updateUserStatus(id, status) {
-    const driveLink = document.getElementById("drv-" + id).value.trim();
-    const user = state.users.find(u => String(u.id) === String(id));
-    if (!user) return;
-    user.status = status;
-    user.driveLink = driveLink;
-    saveLocal();
-    renderAdminUsers();
-    renderAdminStats();
-    await postToCloud({ action: "updateStatus", id, status, driveLink });
-  }
-
-  async function deleteUser(id) {
-    if (!confirm("Kya aap is customer ko hamesha ke liye Delete karna chahte hain?")) return;
-    state.users = state.users.filter(u => String(u.id) !== String(id));
-    saveLocal();
-    renderAdminUsers();
-    renderAdminStats();
-    await postToCloud({ action: "deleteUser", id });
-  }
-
-  function populateVideoUsers() {
-    const sel = document.getElementById("vidUserSelect");
+    const pending = state.users.filter(u => u.status !== "approved");
     const approved = state.users.filter(u => u.status === "approved");
-    if (approved.length === 0) {
-      sel.innerHTML = `<option value="">No approved members yet</option>`;
-      return;
-    }
-    sel.innerHTML = approved.map(u => `<option value="${u.id}">${u.name} (${u.phone})</option>`).join("");
+    const todayTs = Date.now();
+    const todayStr = formatShortDate(todayTs);
+
+    const pList = document.getElementById("adminPendingList");
+    pList.innerHTML = pending.length === 0
+      ? `<div class="card" style="color:var(--muted)">Koi pending request nahi hai.</div>`
+      : pending.map(u => {
+        const imgUrl = fixDriveImg(u.screenshot);
+        return `
+        <div class="user-item">
+          <div style="flex:1;min-width:240px;">
+            <div style="margin-bottom:6px;">
+              <strong>${u.name}</strong> (${u.phone}) — Password/PIN: <code>${u.pin}</code>
+              <span class="status-pill status-${u.status}" style="margin-left:8px;">${u.status}</span>
+            </div>
+            <div style="font-size:0.85rem;color:var(--muted);margin-bottom:8px;">
+              Service: <strong>${u.service}</strong> | Categories: ${(u.categories || []).join(", ") || "None"}
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <input type="url" id="drv-${u.id}" value="${u.driveLink || ""}" placeholder="Personal Google Drive Folder Link" style="flex:1;min-width:200px;">
+              <button class="btn btn-green btn-sm" onclick="updateUserStatus(${u.id}, 'approved')">Approve</button>
+              <button class="btn btn-outline btn-sm" onclick="updateUserStatus(${u.id}, 'rejected')">Reject</button>
+              <button class="btn btn-red btn-sm" onclick="deleteUser(${u.id})">Delete</button>
+            </div>
+          </div>
+          <div>${imgUrl ? `<a href="${imgUrl}" target="_blank"><img src="${imgUrl}" class="thumb-preview"></a>` : "<small>No Screenshot</small>"}</div>
+        </div>`;
+      }).join("");
+
+    // Approved list: Name + Today's Delivery Status Badge (Date + Short/Long Count)
+    const aList = document.getElementById("adminApprovedList");
+    aList.innerHTML = approved.length === 0
+      ? `<div class="card" style="color:var(--muted)">Abhi koi approved member nahi hai.</div>`
+      : approved.map(u => {
+        const imgUrl = fixDriveImg(u.screenshot);
+        const vids = u.videos || [];
+        const todayVids = vids.filter(v => isSameDay(v.sentAt, todayTs));
+        const tShorts = todayVids.filter(v => v.type === "Short Video").length;
+        const tLongs = todayVids.filter(v => v.type === "Long Video").length;
+
+        const badgeHtml = todayVids.length > 0
+          ? `<span class="today-pill today-done">✅ Aaj (${todayStr}): Short ${tShorts} | Long ${tLongs}</span>`
+          : `<span class="today-pill today-pending">⏳ Aaj Nahi Bheji (${todayStr})</span>`;
+
+        const isOpen = String(openApprovedId) === String(u.id) ? "open" : "";
+        const recentHistory = vids.slice(-6).reverse().map(v => `
+          <div class="sent-history-item">
+            <span><strong>${v.type}</strong> — ${v.title}</span>
+            <span style="color:var(--muted)">${formatDateTime(v.sentAt)}</span>
+          </div>
+        `).join("");
+
+        return `
+        <div class="approved-row">
+          <div class="approved-head" onclick="toggleApprovedDetails(${u.id})">
+            <span style="font-size:1.02rem;">👤 ${u.name}</span>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              ${badgeHtml}
+              <small style="color:var(--gold);font-weight:400;">Click ▼</small>
+            </div>
+          </div>
+          <div class="approved-body ${isOpen}" id="app-body-${u.id}">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+              <div style="flex:1;min-width:220px;font-size:0.9rem;">
+                <p><strong>Name:</strong> ${u.name}</p>
+                <p><strong>WhatsApp / Phone:</strong> <a href="${toWaLink(u.phone)}" target="_blank">${u.phone}</a></p>
+                <p><strong>Password (PIN):</strong> <code style="color:var(--gold)">${u.pin}</code></p>
+                <p><strong>Service:</strong> ${u.service} | <strong>Categories:</strong> ${(u.categories || []).join(", ") || "None"}</p>
+                <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+                  <input type="url" id="drv-${u.id}" value="${u.driveLink || ""}" placeholder="Drive Folder Link" style="flex:1;min-width:180px;">
+                  <button class="btn btn-outline btn-sm" onclick="updateUserStatus(${u.id}, 'approved')">Save Folder</button>
+                  <button class="btn btn-red btn-sm" onclick="deleteUser(${u.id})">Delete User</button>
+                </div>
+              </div>
+              <div>${imgUrl ? `<a href="${imgUrl}" target="_blank"><img src="${imgUrl}" class="thumb-preview"></a>` : ""}</div>
+            </div>
+
+            <!-- Direct Send Video Box for THIS Member -->
+            <div class="quick-send-box">
+              <h5 style="color:var(--gold);margin-bottom:10px;">📤 ${u.name} Ko Direct Video Bhejein (72-Hour Auto-Delete)</h5>
+              <div class="grid">
+                <div class="form-group" style="margin-bottom:8px;">
+                  <label>Video Type</label>
+                  <select id="qtype-${u.id}">
+                    <option value="Short Video">Short Video</option>
+                    <option value="Long Video">Long Video</option>
+                  </select>
+                </div>
+                <div class="form-group" style="margin-bottom:8px;">
+                  <label>Video Title (Optional)</label>
+                  <input type="text" id="qtitle-${u.id}" placeholder="e.g. Today Video #1">
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+                <input type="url" id="qlink-${u.id}" placeholder="Google Drive Video Link yahan paste karein..." style="flex:1;min-width:220px;">
+                <button class="btn btn-green btn-sm" id="qbtn-${u.id}" onclick="sendQuickVideo(${u.id})">Send Video</button>
+              </div>
+              <div id="qmsg-${u.id}" style="margin-top:8px;"></div>
+
+              ${recentHistory ? `<div class="sent-history"><strong style="color:var(--muted);">Bheji Hui Videos (Date & Time):</strong>${recentHistory}</div>` : ""}
+            </div>
+          </div>
+        </div>`;
+      }).join("");
   }
 
-  async function sendDailyVideo() {
-    const id = document.getElementById("vidUserSelect").value;
-    const title = document.getElementById("vidTitle").value.trim();
-    const type = document.getElementById("vidType").value;
-    const link = document.getElementById("vidLink").value.trim();
-    if (!id || !title || !link) return alert("Please fill all fields!");
+  async function sendQuickVideo(id) {
+    const linkEl = document.getElementById("qlink-" + id);
+    const titleEl = document.getElementById("qtitle-" + id);
+    const typeEl = document.getElementById("qtype-" + id);
+    const btn = document.getElementById("qbtn-" + id);
 
-    const btn = document.getElementById("vidSendBtn");
+    const link = linkEl.value.trim();
+    const type = typeEl.value;
+    const title = titleEl.value.trim() || (type + " (" + formatShortDate(Date.now()) + ")");
+    if (!link) return alert("Pehle Google Drive Video Link paste karein!");
+
     btn.disabled = true; btn.innerText = "Sending...";
-
     const user = state.users.find(u => String(u.id) === String(id));
     if (!user) return;
+
     const video = { title, type, link, sentAt: Date.now() };
     user.videos = user.videos || [];
     user.videos.push(video);
     saveLocal();
     await postToCloud({ action: "sendVideo", id, video });
 
-    btn.disabled = false; btn.innerText = "Send Video Now";
-    document.getElementById("vidTitle").value = "";
-    document.getElementById("vidLink").value = "";
-    document.getElementById("vidSendMsg").innerHTML = `<div class="alert alert-success">✅ Video sent to ${user.name}! (72-hour timer started)</div>`;
+    openApprovedId = id;
+    renderAdminUsers();
+    const msg = document.getElementById("qmsg-" + id);
+    if (msg) msg.innerHTML = `<div class="alert alert-success" style="margin-bottom:0;">✅ ${type} bhej di gayi!</div>`;
+  }
+
+  async function updateUserStatus(id, status) {
+    const driveLink = document.getElementById("drv-" + id).value.trim();
+    const user = state.users.find(u => String(u.id) === String(id));
+    if (!user) return;
+    user.status = status; user.driveLink = driveLink;
+    saveLocal(); renderAdminUsers(); renderAdminStats();
+    await postToCloud({ action: "updateStatus", id, status, driveLink });
+  }
+
+  async function deleteUser(id) {
+    if (!confirm("Kya aap is customer ko hamesha ke liye Delete karna chahte hain?")) return;
+    state.users = state.users.filter(u => String(u.id) !== String(id));
+    saveLocal(); renderAdminUsers(); renderAdminStats();
+    await postToCloud({ action: "deleteUser", id });
+  }
+
+  async function uploadVideoToDrive() {
+    const file = document.getElementById("upVideoFile").files[0];
+    const category = document.getElementById("upCategory").value;
+    if (!file) return alert("Pehle video file select karein!");
+
+    const btn = document.getElementById("upVidBtn");
+    btn.disabled = true; btn.innerText = "Uploading to Drive...";
+    try {
+      const base64 = await fileToBase64(file);
+      await postToCloud({ action: "uploadVideo", category, fileName: file.name, fileData: base64 });
+      document.getElementById("upVideoFile").value = "";
+      document.getElementById("upVidMsg").innerHTML = `<div class="alert alert-success">✅ Video upload ho gayi! 3 second baad Refresh Library dabayein.</div>`;
+      setTimeout(syncFromCloud, 3500);
+    } catch (e) {
+      document.getElementById("upVidMsg").innerHTML = `<div class="alert alert-danger">Upload fail! Agar video bohat bari hai to sath wale Drive Folder button se direct upload karein.</div>`;
+    }
+    btn.disabled = false; btn.innerText = "⬆ Upload to Drive";
+  }
+
+  function copyText(text) {
+    navigator.clipboard.writeText(text);
+    alert("Link Copied! Ab Tab 1 mein kisi bhi member ke naam par click kar ke paste kar dein.");
+  }
+
+  function renderVideoLibrary() {
+    const lib = state.library || { shorts: { folderUrl: "#", videos: [] }, longs: { folderUrl: "#", videos: [] } };
+    document.getElementById("openShortsFolder").href = lib.shorts.folderUrl || "#";
+    document.getElementById("openLongsFolder").href = lib.longs.folderUrl || "#";
+
+    const renderGrid = (videos, type) => {
+      if (!videos || videos.length === 0) return `<div class="card" style="color:var(--muted)">Abhi koi ${type} nahi hai.</div>`;
+      return videos.map(v => `
+        <div class="vid-thumb-card">
+          <img src="${v.thumbnail}" onerror="this.src='https://via.placeholder.com/300x160/141824/f5b301?text=VIDEO'">
+          <div class="vid-thumb-info">
+            <div class="vid-thumb-title">${v.name}</div>
+            <div style="font-size:0.75rem;color:var(--muted);">${formatDateTime(v.createdAt)}</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;">
+              <button class="btn btn-sm" onclick="copyText('${v.url}')">📋 Copy Link</button>
+              <a href="${v.url}" target="_blank" class="btn btn-outline btn-sm">▶ Play</a>
+            </div>
+          </div>
+        </div>`).join("");
+    };
+
+    document.getElementById("shortsLibGrid").innerHTML = renderGrid(lib.shorts.videos, "Short Video");
+    document.getElementById("longsLibGrid").innerHTML = renderGrid(lib.longs.videos, "Long Video");
   }
 
   function renderAdminStats() {
-    const total = state.users.length;
-    const pending = state.users.filter(u => u.status === "pending").length;
-    const approved = state.users.filter(u => u.status === "approved").length;
     document.getElementById("adminStats").innerHTML = `
-      <div class="card"><h4>Total Customers</h4><div class="price">${total}</div></div>
-      <div class="card"><h4>Pending Approvals</h4><div class="price" style="color:var(--gold)">${pending}</div></div>
-      <div class="card"><h4>Active Members</h4><div class="price" style="color:var(--green)">${approved}</div></div>
-    `;
+      <div class="card"><h4>Total Customers</h4><div class="price">${state.users.length}</div></div>
+      <div class="card"><h4>Pending Approvals</h4><div class="price" style="color:var(--gold)">${state.users.filter(u => u.status === "pending").length}</div></div>
+      <div class="card"><h4>Active Members</h4><div class="price" style="color:var(--green)">${state.users.filter(u => u.status === "approved").length}</div></div>`;
   }
 
   function loadAdminFields() {
@@ -946,7 +852,6 @@
   async function saveSettings() {
     const btn = document.getElementById("saveSetBtn");
     btn.disabled = true; btn.innerText = "Saving...";
-
     const s = state.settings;
     s.studioName = document.getElementById("setStudioName").value.trim() || "M STUDIO";
     s.founderName = document.getElementById("setFounderName").value.trim() || "Sohail Ahmad";
@@ -956,26 +861,16 @@
     s.epName = document.getElementById("setEpName").value.trim();
     s.epNum = document.getElementById("setEpNum").value.trim();
     s.personalWa = document.getElementById("setPersonalWa").value.trim();
-    s.ads = [
-      document.getElementById("setAd1").value.trim(),
-      document.getElementById("setAd2").value.trim(),
-      document.getElementById("setAd3").value.trim(),
-      document.getElementById("setAd4").value.trim()
-    ];
+    s.ads = [document.getElementById("setAd1").value.trim(), document.getElementById("setAd2").value.trim(), document.getElementById("setAd3").value.trim(), document.getElementById("setAd4").value.trim()];
     s.apiUrl = document.getElementById("setApiUrl").value.trim() || DEFAULT_API_URL;
-
     const logoFile = document.getElementById("setLogoFile").files[0];
     if (logoFile) s.logo = await compressImage(logoFile, 400, 0.8);
-
     const founderFile = document.getElementById("setFounderFile").files[0];
     if (founderFile) s.founder = await compressImage(founderFile, 400, 0.8);
-
-    saveLocal();
-    applySettingsToUI();
+    saveLocal(); applySettingsToUI();
     await postToCloud({ action: "saveSettings", settings: s });
-
     btn.disabled = false; btn.innerText = "Save All Settings";
-    document.getElementById("setSaveMsg").innerHTML = `<div class="alert alert-success">✅ Settings & Photos saved to Cloud! Har mobile par ab yahi show hoga.</div>`;
+    document.getElementById("setSaveMsg").innerHTML = `<div class="alert alert-success">✅ Settings saved to Cloud!</div>`;
   }
 </script>
 </body>
