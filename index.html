@@ -49,6 +49,7 @@
       transition: 0.2s; display: inline-flex; align-items: center; gap: 6px;
     }
     .btn:hover { background: var(--gold-dark); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
     .btn-outline:hover { border-color: var(--gold); color: var(--gold); background: transparent; }
     .btn-green { background: var(--green); color: #000; }
@@ -124,7 +125,7 @@
       align-items: center; flex-wrap: wrap; gap: 10px;
     }
     .timer { color: var(--red); font-weight: 700; font-size: 0.85rem; }
-    .thumb-preview { max-width: 120px; max-height: 120px; border-radius: 8px; border: 1px solid var(--border); cursor: pointer; }
+    .thumb-preview { max-width: 120px; max-height: 120px; border-radius: 8px; border: 1px solid var(--border); cursor: pointer; object-fit: cover; }
 
     .alert { padding: 12px; border-radius: 8px; margin-bottom: 14px; font-size: 0.9rem; }
     .alert-info { background: rgba(245,179,1,0.12); border: 1px solid var(--gold); color: var(--gold); }
@@ -297,7 +298,7 @@
           <label>4-Digit PIN</label>
           <input type="password" id="memPin" maxlength="4" placeholder="****">
         </div>
-        <button class="btn" style="width:100%;justify-content:center" onclick="memberLogin()">Login to Portal</button>
+        <button class="btn" id="memLoginBtn" style="width:100%;justify-content:center" onclick="memberLogin()">Login to Portal</button>
         <div id="memLoginMsg" style="margin-top:10px;"></div>
       </div>
 
@@ -308,7 +309,10 @@
               <h3 id="memWelcome">Welcome</h3>
               <small id="memServiceInfo" style="color:var(--muted)"></small>
             </div>
-            <button class="btn btn-outline btn-sm" onclick="memberLogout()">Logout</button>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-outline btn-sm" onclick="refreshMemberData()">Refresh</button>
+              <button class="btn btn-outline btn-sm" onclick="memberLogout()">Logout</button>
+            </div>
           </div>
           <div id="memStatusArea"></div>
         </div>
@@ -326,7 +330,7 @@
           <label>Enter Admin PIN (Default: 1234)</label>
           <input type="password" id="adminPinInput" placeholder="****">
         </div>
-        <button class="btn" style="width:100%;justify-content:center" onclick="adminLogin()">Unlock Admin Panel</button>
+        <button class="btn" id="adminLoginBtn" style="width:100%;justify-content:center" onclick="adminLogin()">Unlock Admin Panel</button>
         <div id="adminLoginMsg" style="margin-top:10px;"></div>
       </div>
 
@@ -342,7 +346,7 @@
         <div id="admin-tab1" class="admin-tab">
           <div style="margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;">
             <h4>Registered Customers</h4>
-            <button class="btn btn-outline btn-sm" onclick="syncFromCloud()">Refresh Data</button>
+            <button class="btn btn-outline btn-sm" id="refreshBtn" onclick="manualRefresh()">🔄 Refresh Data</button>
           </div>
           <div id="adminUsersList"></div>
         </div>
@@ -371,7 +375,7 @@
               <label>Google Drive Video Link</label>
               <input type="url" id="vidLink" placeholder="https://drive.google.com/...">
             </div>
-            <button class="btn" onclick="sendDailyVideo()">Send Video Now</button>
+            <button class="btn" id="vidSendBtn" onclick="sendDailyVideo()">Send Video Now</button>
             <div id="vidSendMsg" style="margin-top:10px;"></div>
           </div>
         </div>
@@ -414,7 +418,7 @@
               </div>
               <div class="form-group">
                 <label>Change Admin PIN</label>
-                <input type="text" id="setAdminPin" maxlength="8">
+                <input type="text" id="setAdminPin" maxlength="12">
               </div>
               <div class="form-group">
                 <label>Upload M Studio Logo</label>
@@ -437,11 +441,11 @@
             </div>
 
             <div class="form-group" style="border-top:1px solid var(--border);padding-top:14px;margin-top:14px;">
-              <label style="color:var(--gold);font-weight:700;">Google Apps Script Web App URL</label>
-              <input type="url" id="setApiUrl" placeholder="https://script.google.com/macros/s/.../exec">
+              <label style="color:var(--gold);font-weight:700;">Google Apps Script Web App URL (Auto-Connected)</label>
+              <input type="url" id="setApiUrl">
             </div>
 
-            <button class="btn" onclick="saveSettings()">Save All Settings</button>
+            <button class="btn" id="saveSetBtn" onclick="saveSettings()">Save All Settings</button>
             <div id="setSaveMsg" style="margin-top:10px;"></div>
           </div>
         </div>
@@ -464,6 +468,8 @@
 </footer>
 
 <script>
+  const DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycbzWRRDw-Lva-wbpX6kbe_qyooUReZ5KMamVrzRgBAt8hlwJH3mLGlRJ_dE536hkhOQgfg/exec";
+
   const CATEGORIES = [
     "Islamic / Naat", "Romantic / Songs", "Cricket / Sports",
     "Comedy / Funny", "Motivation / Quotes", "Nature / Aesthetic",
@@ -479,9 +485,10 @@
     pa: { tagline:"کاپی رائٹ فری ویڈیوز تے یوکے ٹک ٹاک", navHome:"ہوم", navMember:"ممبر پورٹل", navAdmin:"ایڈمن پینل", heroBadge:"100% کاپی رائٹ فری • روزانہ ویڈیوز", heroTitle:"ایم سٹوڈیو نال اپنا یوٹیوب تے ٹک ٹاک وداؤ", heroDesc:"اپنے گوگل ڈرائیو فولڈر وچ روزانہ شارٹ تے لانگ ویڈیوز حاصل کرو، یا یوکے ٹک ٹاک اکاؤنٹ خریدو۔", heroBtn:"ہن جوائن کرو", pkgTitle:"ساڈے پیکج", pkg1Name:"مہینے دا ویڈیو پیکج", pkg2Name:"یوکے ٹک ٹاک اکاؤنٹ", adsTitle:"تجارتی اشتہار", regTitle:"رجسٹریشن تے پیمنٹ" }
   };
 
+  let savedSettings = JSON.parse(localStorage.getItem("mstudio_settings") || "null");
   let state = {
     users: JSON.parse(localStorage.getItem("mstudio_users") || "[]"),
-    settings: JSON.parse(localStorage.getItem("mstudio_settings") || "null") || {
+    settings: Object.assign({
       studioName: "M STUDIO",
       founderName: "Sohail Ahmad",
       adminPin: "1234",
@@ -493,9 +500,10 @@
       logo: "https://via.placeholder.com/100/141824/f5b301?text=M",
       founder: "https://via.placeholder.com/120/141824/f5b301?text=SA",
       ads: ["", "", "", ""],
-      apiUrl: ""
-    }
+      apiUrl: DEFAULT_API_URL
+    }, savedSettings || {})
   };
+  if (!state.settings.apiUrl) state.settings.apiUrl = DEFAULT_API_URL;
 
   let selectedCategories = [];
   let currentMember = null;
@@ -506,10 +514,48 @@
     return "https://wa.me/" + clean;
   }
 
+  // Har mobile par Google Drive images show karne ke liye direct reliable link
+  function fixDriveImg(url) {
+    if (!url) return "";
+    const str = String(url);
+    if (str.includes("drive.google.com")) {
+      const m = str.match(/[?&]id=([a-zA-Z0-9_-]+)/) || str.match(/\/d\/([a-zA-Z0-9_-]+)/);
+      if (m) return "https://lh3.googleusercontent.com/d/" + m[1];
+    }
+    return str;
+  }
+
+  // Image ko chhota (compress) kar ke fast upload karne ka function
+  function compressImage(file, maxWidth, quality) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          let w = img.width, h = img.height;
+          if (w > maxWidth) {
+            h = Math.round((h * maxWidth) / w);
+            w = maxWidth;
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL("image/jpeg", quality));
+        };
+        img.onerror = reject;
+        img.src = e.target.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
   window.onload = async () => {
     renderCategories();
     applySettingsToUI();
-    if (state.settings.apiUrl) await syncFromCloud();
+    await syncFromCloud();
   };
 
   function saveLocal() {
@@ -518,26 +564,37 @@
   }
 
   async function syncFromCloud() {
-    if (!state.settings.apiUrl) return;
+    const url = state.settings.apiUrl || DEFAULT_API_URL;
     try {
-      const res = await fetch(state.settings.apiUrl);
+      const res = await fetch(url + "?t=" + Date.now());
       const data = await res.json();
-      if (data.users) state.users = data.users;
-      if (data.settings) state.settings = { ...state.settings, ...data.settings, apiUrl: state.settings.apiUrl };
+      if (data.users) state.users = data.users.reverse();
+      if (data.settings) {
+        state.settings = Object.assign({}, state.settings, data.settings, { apiUrl: url });
+      }
       saveLocal();
       applySettingsToUI();
-      renderAdminUsers();
-      renderAdminStats();
+      if (!document.getElementById("adminDashboard").classList.contains("hidden")) {
+        renderAdminUsers();
+        renderAdminStats();
+      }
     } catch (e) { console.log("Sync error:", e); }
   }
 
+  async function manualRefresh() {
+    const btn = document.getElementById("refreshBtn");
+    btn.disabled = true; btn.innerText = "Refreshing...";
+    await syncFromCloud();
+    btn.disabled = false; btn.innerText = "🔄 Refresh Data";
+  }
+
   async function postToCloud(payload) {
-    if (!state.settings.apiUrl) return;
+    const url = state.settings.apiUrl || DEFAULT_API_URL;
     try {
-      await fetch(state.settings.apiUrl, {
+      await fetch(url, {
         method: "POST",
         mode: "no-cors",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(payload)
       });
     } catch (e) { console.log("Post error:", e); }
@@ -585,8 +642,8 @@
     document.getElementById("ftrName").innerText = s.studioName;
     document.getElementById("founderNameDisplay").innerText = s.founderName || "Sohail Ahmad";
     document.getElementById("ftrFounder").innerText = s.founderName || "Sohail Ahmad";
-    document.getElementById("hdrLogo").src = s.logo;
-    document.getElementById("founderImg").src = s.founder;
+    document.getElementById("hdrLogo").src = fixDriveImg(s.logo);
+    document.getElementById("founderImg").src = fixDriveImg(s.founder);
     document.getElementById("rateMonthlyDisplay").innerText = s.rateMonthly || "600";
     document.getElementById("rateTiktokDisplay").innerText = s.rateTiktok || "1,000";
     document.getElementById("epNameDisplay").innerText = s.epName;
@@ -617,22 +674,13 @@
     }
   }
 
-  function fileToBase64(file) {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(reader.result);
-      reader.onerror = reject;
-      reader.readAsDataURL(file);
-    });
-  }
-
   async function submitRegistration(e) {
     e.preventDefault();
     const btn = document.getElementById("regSubmitBtn");
-    btn.disabled = true; btn.innerText = "Submitting...";
+    btn.disabled = true; btn.innerText = "Uploading Fast...";
 
     const file = document.getElementById("regScreenshot").files[0];
-    const screenshot = file ? await fileToBase64(file) : "";
+    const screenshot = file ? await compressImage(file, 800, 0.65) : "";
 
     const newUser = {
       id: Date.now(),
@@ -659,23 +707,37 @@
 
     document.getElementById("regMsg").innerHTML = `
       <div class="alert alert-success">
-        Registration submitted! Admin approval ke baad aap apne Phone aur PIN se <strong>Member Portal</strong> mein login kar sakte hain.
+        ✅ Registration submitted! Admin approval ke baad aap apne Phone aur PIN se <strong>Member Portal</strong> mein login kar sakte hain.
       </div>
     `;
   }
 
-  function memberLogin() {
+  async function memberLogin() {
+    const btn = document.getElementById("memLoginBtn");
+    btn.disabled = true; btn.innerText = "Checking...";
+    await syncFromCloud();
+    btn.disabled = false; btn.innerText = "Login to Portal";
+
     const phone = document.getElementById("memPhone").value.trim();
     const pin = document.getElementById("memPin").value.trim();
-    const user = state.users.find(u => u.phone === phone && u.pin === pin);
+    const user = state.users.find(u => String(u.phone).trim() === phone && String(u.pin).trim() === pin);
 
     if (!user) {
       document.getElementById("memLoginMsg").innerHTML = `<div class="alert alert-danger">Ghalat Phone Number ya PIN!</div>`;
       return;
     }
+    document.getElementById("memLoginMsg").innerHTML = "";
     currentMember = user;
     document.getElementById("memberLoginBox").classList.add("hidden");
     document.getElementById("memberDashboard").classList.remove("hidden");
+    renderMemberDashboard();
+  }
+
+  async function refreshMemberData() {
+    if (!currentMember) return;
+    await syncFromCloud();
+    const updated = state.users.find(u => String(u.phone) === String(currentMember.phone) && String(u.pin) === String(currentMember.pin));
+    if (updated) currentMember = updated;
     renderMemberDashboard();
   }
 
@@ -730,12 +792,18 @@
     area.innerHTML = html;
   }
 
-  function adminLogin() {
+  async function adminLogin() {
+    const btn = document.getElementById("adminLoginBtn");
+    btn.disabled = true; btn.innerText = "Unlocking...";
+    await syncFromCloud();
+    btn.disabled = false; btn.innerText = "Unlock Admin Panel";
+
     const pin = document.getElementById("adminPinInput").value.trim();
-    if (pin !== state.settings.adminPin) {
+    if (pin !== String(state.settings.adminPin)) {
       document.getElementById("adminLoginMsg").innerHTML = `<div class="alert alert-danger">Wrong Admin PIN!</div>`;
       return;
     }
+    document.getElementById("adminLoginMsg").innerHTML = "";
     document.getElementById("adminLoginBox").classList.add("hidden");
     document.getElementById("adminDashboard").classList.remove("hidden");
     loadAdminFields();
@@ -764,7 +832,9 @@
       list.innerHTML = `<div class="card" style="color:var(--muted)">Abhi koi customer register nahi hua.</div>`;
       return;
     }
-    list.innerHTML = state.users.map(u => `
+    list.innerHTML = state.users.map(u => {
+      const imgUrl = fixDriveImg(u.screenshot);
+      return `
       <div class="user-item">
         <div style="flex:1;min-width:240px;">
           <div style="margin-bottom:6px;">
@@ -783,15 +853,16 @@
           </div>
         </div>
         <div>
-          ${u.screenshot ? `<a href="${u.screenshot}" target="_blank"><img src="${u.screenshot}" class="thumb-preview" title="Click to view full screenshot"></a>` : "<small>No Screenshot</small>"}
+          ${imgUrl ? `<a href="${imgUrl}" target="_blank"><img src="${imgUrl}" class="thumb-preview" title="Click to view full screenshot"></a>` : "<small>No Screenshot</small>"}
         </div>
       </div>
-    `).join("");
+    `;
+    }).join("");
   }
 
   async function updateUserStatus(id, status) {
     const driveLink = document.getElementById("drv-" + id).value.trim();
-    const user = state.users.find(u => u.id === id);
+    const user = state.users.find(u => String(u.id) === String(id));
     if (!user) return;
     user.status = status;
     user.driveLink = driveLink;
@@ -803,7 +874,7 @@
 
   async function deleteUser(id) {
     if (!confirm("Kya aap is customer ko hamesha ke liye Delete karna chahte hain?")) return;
-    state.users = state.users.filter(u => u.id !== id);
+    state.users = state.users.filter(u => String(u.id) !== String(id));
     saveLocal();
     renderAdminUsers();
     renderAdminStats();
@@ -821,13 +892,16 @@
   }
 
   async function sendDailyVideo() {
-    const id = Number(document.getElementById("vidUserSelect").value);
+    const id = document.getElementById("vidUserSelect").value;
     const title = document.getElementById("vidTitle").value.trim();
     const type = document.getElementById("vidType").value;
     const link = document.getElementById("vidLink").value.trim();
     if (!id || !title || !link) return alert("Please fill all fields!");
 
-    const user = state.users.find(u => u.id === id);
+    const btn = document.getElementById("vidSendBtn");
+    btn.disabled = true; btn.innerText = "Sending...";
+
+    const user = state.users.find(u => String(u.id) === String(id));
     if (!user) return;
     const video = { title, type, link, sentAt: Date.now() };
     user.videos = user.videos || [];
@@ -835,9 +909,10 @@
     saveLocal();
     await postToCloud({ action: "sendVideo", id, video });
 
+    btn.disabled = false; btn.innerText = "Send Video Now";
     document.getElementById("vidTitle").value = "";
     document.getElementById("vidLink").value = "";
-    document.getElementById("vidSendMsg").innerHTML = `<div class="alert alert-success">Video sent to ${user.name}! (72-hour timer started)</div>`;
+    document.getElementById("vidSendMsg").innerHTML = `<div class="alert alert-success">✅ Video sent to ${user.name}! (72-hour timer started)</div>`;
   }
 
   function renderAdminStats() {
@@ -865,10 +940,13 @@
     document.getElementById("setAd2").value = (s.ads && s.ads[1]) || "";
     document.getElementById("setAd3").value = (s.ads && s.ads[2]) || "";
     document.getElementById("setAd4").value = (s.ads && s.ads[3]) || "";
-    document.getElementById("setApiUrl").value = s.apiUrl || "";
+    document.getElementById("setApiUrl").value = s.apiUrl || DEFAULT_API_URL;
   }
 
   async function saveSettings() {
+    const btn = document.getElementById("saveSetBtn");
+    btn.disabled = true; btn.innerText = "Saving...";
+
     const s = state.settings;
     s.studioName = document.getElementById("setStudioName").value.trim() || "M STUDIO";
     s.founderName = document.getElementById("setFounderName").value.trim() || "Sohail Ahmad";
@@ -884,19 +962,20 @@
       document.getElementById("setAd3").value.trim(),
       document.getElementById("setAd4").value.trim()
     ];
-    s.apiUrl = document.getElementById("setApiUrl").value.trim();
+    s.apiUrl = document.getElementById("setApiUrl").value.trim() || DEFAULT_API_URL;
 
     const logoFile = document.getElementById("setLogoFile").files[0];
-    if (logoFile) s.logo = await fileToBase64(logoFile);
+    if (logoFile) s.logo = await compressImage(logoFile, 400, 0.8);
 
     const founderFile = document.getElementById("setFounderFile").files[0];
-    if (founderFile) s.founder = await fileToBase64(founderFile);
+    if (founderFile) s.founder = await compressImage(founderFile, 400, 0.8);
 
     saveLocal();
     applySettingsToUI();
     await postToCloud({ action: "saveSettings", settings: s });
 
-    document.getElementById("setSaveMsg").innerHTML = `<div class="alert alert-success">Settings saved successfully!</div>`;
+    btn.disabled = false; btn.innerText = "Save All Settings";
+    document.getElementById("setSaveMsg").innerHTML = `<div class="alert alert-success">✅ Settings & Photos saved to Cloud! Har mobile par ab yahi show hoga.</div>`;
   }
 </script>
 </body>
